@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{145AA88A-0407-76B3-E43B-4C1DCA2DADB5}|IIS_API.DataAccess\\IIS_API.DataAccess.csproj|c:\\users\\nik0la2\\bob\\iis\\iis_api\\iis_api.dataaccess\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{145AA88A-0407-76B3-E43B-4C1DCA2DADB5}|IIS_API.DataAccess\\IIS_API.DataAccess.csproj|solutionrelative:iis_api.dataaccess\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Context.cs",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API\\IIS_API.DataAccess\\Context.cs",
+              "RelativeDocumentMoniker": "IIS_API.DataAccess\\Context.cs",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API\\IIS_API.DataAccess\\Context.cs",
+              "RelativeToolTip": "IIS_API.DataAccess\\Context.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T18:04:13.296Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

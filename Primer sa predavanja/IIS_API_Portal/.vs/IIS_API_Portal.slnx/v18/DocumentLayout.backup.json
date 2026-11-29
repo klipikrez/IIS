@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|c:\\users\\nik0la2\\bob\\iis\\iis_api_portal\\iis_api_portal\\controllers\\prijavecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|solutionrelative:iis_api_portal\\controllers\\prijavecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|c:\\users\\nik0la2\\bob\\iis\\iis_api_portal\\iis_api_portal\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|solutionrelative:iis_api_portal\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|c:\\users\\nik0la2\\bob\\iis\\iis_api_portal\\iis_api_portal\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|solutionrelative:iis_api_portal\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|c:\\users\\nik0la2\\bob\\iis\\iis_api_portal\\iis_api_portal\\controllers\\prijavecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|solutionrelative:iis_api_portal\\controllers\\prijavecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{211F9845-FBC7-37CA-5CB3-253E8E37CE77}|IIS_API_Portal\\IIS_API_Portal.csproj|c:\\users\\nik0la2\\bob\\iis\\iis_api_portal\\iis_api_portal\\hostedservices\\backgroundworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -35,6 +39,33 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "IIS_API_Portal\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal\\appsettings.Development.json",
+              "RelativeToolTip": "IIS_API_Portal\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAByAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-12T11:44:59.6Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal\\appsettings.json",
+              "RelativeDocumentMoniker": "IIS_API_Portal\\appsettings.json",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal\\appsettings.json",
+              "RelativeToolTip": "IIS_API_Portal\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-26T16:12:29.54Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "PrijaveController.cs",
               "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal\\Controllers\\PrijaveController.cs",
               "RelativeDocumentMoniker": "IIS_API_Portal\\Controllers\\PrijaveController.cs",
@@ -43,12 +74,11 @@
               "ViewState": "AgIAAAIAAAAAAAAAAAAIwA0AAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-13T09:39:34.717Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "PrijavePoDrzavi.cs",
               "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal.Domain\\PrijavePoDrzavi.cs",
               "RelativeDocumentMoniker": "IIS_API_Portal.Domain\\PrijavePoDrzavi.cs",
@@ -61,7 +91,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "PrijavePoDanu.cs",
               "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal.Domain\\PrijavePoDanu.cs",
               "RelativeDocumentMoniker": "IIS_API_Portal.Domain\\PrijavePoDanu.cs",
@@ -74,20 +104,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "appsettings.Development.json",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal\\appsettings.Development.json",
-              "RelativeDocumentMoniker": "IIS_API_Portal\\appsettings.Development.json",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal\\appsettings.Development.json",
-              "RelativeToolTip": "IIS_API_Portal\\appsettings.Development.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAByAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-12T11:44:59.6Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "BackgroundWorker.cs",
               "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API_Portal\\IIS_API_Portal\\HostedServices\\BackgroundWorker.cs",
               "RelativeDocumentMoniker": "IIS_API_Portal\\HostedServices\\BackgroundWorker.cs",
