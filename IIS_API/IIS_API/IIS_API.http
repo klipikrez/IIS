@@ -1,0 +1,70 @@
+@IIS_API_HostAddress = http://localhost:5194
+
+### 1) Konferencija - prvi poziv: cache MISS (cita bazu), drugi poziv: cache HIT (Redis)
+GET {{IIS_API_HostAddress}}/api/konferencija
+Accept: application/json
+
+### 2) Izmena dana -> invalidira kes konferencije (sledeci GET /api/konferencija je opet MISS)
+PUT {{IIS_API_HostAddress}}/api/dan/1
+Content-Type: application/json
+
+{
+  "datum": "2027-05-20T09:00:00",
+  "naziv": "Dan 1",
+  "opis": "Izmenjen opis",
+  "cena": 5000,
+  "kapacitet": 100
+}
+
+### 3) Kreiranje prijave - vraca 202 Accepted + email/sifra (prijava jos NIJE u bazi)
+POST {{IIS_API_HostAddress}}/api/prijava/Create
+Content-Type: application/json
+
+{
+  "ime": "Pera",
+  "prezime": "Peric",
+  "email": "pera@test.com",
+  "valutaID": 1,
+  "drzavaID": 1,
+  "danIDs": [1]
+}
+
+### 4) Provera statusa - zameni sifru onom iz odgovora na zahtev 3
+@sifra = zameni_me
+
+GET {{IIS_API_HostAddress}}/api/prijava?email=pera@test.com&sifra={{sifra}}
+
+### 5) Ako je obrada pukla - razlog greske
+GET {{IIS_API_HostAddress}}/api/prijava/error?email=pera@test.com&sifra={{sifra}}
+
+### 6) Prijava koja SIGURNO puca u consumer-u (nepostojeci dan) -> pogledaj /api/prijava/error
+POST {{IIS_API_HostAddress}}/api/prijava/Create
+Content-Type: application/json
+
+{
+  "ime": "Mika",
+  "prezime": "Mikic",
+  "email": "mika@test.com",
+  "valutaID": 1,
+  "drzavaID": 1,
+  "danIDs": [99999]
+}
+
+### 7) Neispravan zahtev - pada vec na FluentValidation, sinhrono, nikad ne ide u red
+POST {{IIS_API_HostAddress}}/api/prijava/Create
+Content-Type: application/json
+
+{
+  "ime": "",
+  "email": "nije-email",
+  "danIDs": []
+}
+
+### 8) Ponistavanje - salje PrijavaCancelled dogadjaj na prijava_events
+POST {{IIS_API_HostAddress}}/api/prijava/Ponisti
+Content-Type: application/json
+
+{
+  "email": "pera@test.com",
+  "sifra": "{{sifra}}"
+}

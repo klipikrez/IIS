@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="IIS_API.DataAccess/IIS_API.DataAccess.csproj" />
+  <Project Path="IIS_API.Domain/IIS_API.Domain.csproj" />
+  <Project Path="IIS_API.Services.Interfaces/IIS_API.Services.Interfaces.csproj" />
+  <Project Path="IIS_API.Services/IIS_API.Services.csproj" />
+  <Project Path="IIS_API/IIS_API.csproj" />
+</Solution>

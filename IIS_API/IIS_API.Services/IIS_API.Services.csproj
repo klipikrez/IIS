@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IIS_API.DataAccess\IIS_API.DataAccess.csproj" />
+    <ProjectReference Include="..\IIS_API.Domain\IIS_API.Domain.csproj" />
+    <ProjectReference Include="..\IIS_API.Services.Interfaces\IIS_API.Services.Interfaces.csproj" />
+  </ItemGroup>
+
+</Project>

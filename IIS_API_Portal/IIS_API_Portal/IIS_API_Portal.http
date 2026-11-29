@@ -1,0 +1,11 @@
+@IIS_API_Portal_HostAddress = http://localhost:5039
+
+GET {{IIS_API_Portal_HostAddress}}/api/prijave/po-danu
+Accept: application/json
+
+###
+
+GET {{IIS_API_Portal_HostAddress}}/api/prijave/po-drzavi
+Accept: application/json
+
+###
