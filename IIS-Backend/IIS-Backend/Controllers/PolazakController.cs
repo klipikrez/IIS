@@ -13,83 +13,184 @@ public class PolazakController : ControllerBase
     private readonly Context _context;
     public PolazakController(Context context) => _context = context;
 
+    // Search: samo aktivni polasci na aktivnim regionalnim linijama.
+    // Naziv "Regionalna" mora odgovarati zapisu u sifarniku VrstaLinije.
+    [HttpGet("search")]
+    public async Task<IActionResult> Search(
+        [FromQuery] int? polaznaStanicaId,
+        [FromQuery] int? dolaznaStanicaId,
+        [FromQuery] DateTime? datum,
+        [FromQuery] DateTime? odVremena)
+    {
+        try
+        {
+            var q = _context.Polasci.AsNoTracking()
+                .Include(p => p.Linija)
+                .Where(p => p.Status == "Aktivan" &&
+                            p.Linija.Status == "Aktivan" &&
+                            p.Linija.VrstaLinije.Naziv == "Regionalna" &&
+                            p.Linija.VrstaLinije.Status == "Aktivan");
+
+            if (polaznaStanicaId.HasValue)
+                q = q.Where(p => p.Linija.PolaznaStanicaId == polaznaStanicaId.Value);
+            if (dolaznaStanicaId.HasValue)
+                q = q.Where(p => p.Linija.DolaznaStanicaId == dolaznaStanicaId.Value);
+            if (datum.HasValue)
+            {
+                var start = datum.Value.Date;
+                var end = start.AddDays(1);
+                q = q.Where(p => p.VremePolaska >= start && p.VremePolaska < end);
+            }
+            if (odVremena.HasValue) q = q.Where(p => p.VremePolaska >= odVremena.Value);
+
+            var data = await q.OrderBy(p => p.VremePolaska)
+                .Select(p => new
+                {
+                    p.Id,
+                    p.Status,
+                    p.VremePolaska,
+                    p.VremeDolaska,
+                    p.LinijaId,
+                    NazivLinije = p.Linija.Naziv,
+                    p.Linija.PolaznaStanicaId,
+                    p.Linija.DolaznaStanicaId
+                }).ToListAsync();
+            return Ok(data);
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
+    }
+
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var data = await _context.Polasci.AsNoTracking().Include(x => x.Linija)
-            .OrderBy(x => x.VremePolaska)
-            .Select(x => new
-            {
-                x.Id,
-                x.Status,
-                x.VremePolaska,
-                x.VremeDolaska,
-                x.LinijaId,
-                NazivLinije = x.Linija.Naziv
-            }).ToListAsync();
-        return Ok(data);
+        try
+        {
+            var data = await _context.Polasci.AsNoTracking().Include(p => p.Linija)
+                .OrderBy(p => p.VremePolaska)
+                .Select(p => new
+                {
+                    p.Id,
+                    p.Status,
+                    p.VremePolaska,
+                    p.VremeDolaska,
+                    p.LinijaId,
+                    NazivLinije = p.Linija.Naziv
+                }).ToListAsync();
+            return Ok(data);
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var x = await _context.Polasci.AsNoTracking().Include(p => p.Linija)
-            .FirstOrDefaultAsync(p => p.Id == id);
-        return x is null ? NotFound() : Ok(new
+        try
         {
-            x.Id,
-            x.Status,
-            x.VremePolaska,
-            x.VremeDolaska,
-            x.LinijaId,
-            NazivLinije = x.Linija.Naziv
-        });
+            var p = await _context.Polasci.AsNoTracking().Include(x => x.Linija)
+                .FirstOrDefaultAsync(x => x.Id == id);
+            return p is null ? NotFound() : Ok(new
+            {
+                p.Id,
+                p.Status,
+                p.VremePolaska,
+                p.VremeDolaska,
+                p.LinijaId,
+                NazivLinije = p.Linija.Naziv
+            });
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpPost]
     public async Task<IActionResult> Create(PolazakDTO dto)
     {
-        if (dto.VremeDolaska <= dto.VremePolaska)
-            return BadRequest("Vreme dolaska mora biti nakon vremena polaska.");
-        if (!await _context.Linije.AnyAsync(x => x.Id == dto.LinijaId))
-            return BadRequest("Linija ne postoji.");
-
-        var x = new Polazak
+        try
         {
-            Status = dto.Status,
-            VremePolaska = dto.VremePolaska,
-            VremeDolaska = dto.VremeDolaska,
-            LinijaId = dto.LinijaId
-        };
-        _context.Polasci.Add(x);
-        await _context.SaveChangesAsync();
-        dto.Id = x.Id;
-        return CreatedAtAction(nameof(GetById), new { id = x.Id }, dto);
+            var error = await Validate(dto);
+            if (error != null) return BadRequest(error);
+            var p = new Polazak
+            {
+                Status = dto.Status,
+                VremePolaska = dto.VremePolaska,
+                VremeDolaska = dto.VremeDolaska,
+                LinijaId = dto.LinijaId
+            };
+            _context.Polasci.Add(p);
+            await _context.SaveChangesAsync();
+            dto.Id = p.Id;
+            return CreatedAtAction(nameof(GetById), new { id = p.Id }, dto);
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, PolazakDTO dto)
     {
-        var x = await _context.Polasci.FindAsync(id);
-        if (x is null) return NotFound();
-        if (dto.VremeDolaska <= dto.VremePolaska)
-            return BadRequest("Vreme dolaska mora biti nakon vremena polaska.");
-        if (!await _context.Linije.AnyAsync(l => l.Id == dto.LinijaId))
-            return BadRequest("Linija ne postoji.");
+        try
+        {
+            var p = await _context.Polasci.FindAsync(id);
+            if (p is null) return NotFound();
+            var error = await Validate(dto);
+            if (error != null) return BadRequest(error);
+            p.Status = dto.Status; p.VremePolaska = dto.VremePolaska;
+            p.VremeDolaska = dto.VremeDolaska; p.LinijaId = dto.LinijaId;
+            await _context.SaveChangesAsync();
+            return NoContent();
 
-        x.Status = dto.Status; x.VremePolaska = dto.VremePolaska;
-        x.VremeDolaska = dto.VremeDolaska; x.LinijaId = dto.LinijaId;
-        await _context.SaveChangesAsync();
-        return NoContent();
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id)
+    [HttpPatch("{id:int}/status")]
+    public async Task<IActionResult> ChangeStatus(int id, [FromBody] string status)
     {
-        var x = await _context.Polasci.FindAsync(id);
-        if (x is null) return NotFound();
-        _context.Polasci.Remove(x);
-        await _context.SaveChangesAsync();
-        return NoContent();
+        try
+        {
+            var p = await _context.Polasci.FindAsync(id);
+            if (p is null) return NotFound();
+            if (!ValidStatus(status)) return BadRequest("Neispravan status.");
+            p.Status = status;
+            await _context.SaveChangesAsync();
+            return NoContent();
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
+
+    private async Task<string?> Validate(PolazakDTO dto)
+    {
+        if (!ValidStatus(dto.Status)) return "Neispravan status.";
+        if (dto.VremeDolaska <= dto.VremePolaska)
+            return "Vreme dolaska mora biti nakon vremena polaska.";
+        var line = await _context.Linije.Include(l => l.VrstaLinije)
+            .FirstOrDefaultAsync(l => l.Id == dto.LinijaId);
+        if (line is null) return "Linija ne postoji.";
+        if (line.VrstaLinije.Naziv != "Regionalna")
+            return "Polazak u ovom delu sistema mora pripadati regionalnoj liniji.";
+        return null;
+    }
+
+    private static bool ValidStatus(string? s) => s is "U obradi" or "Aktivan" or "Pasivan";
 }

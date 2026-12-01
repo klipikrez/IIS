@@ -6,12 +6,12 @@ public class StanicaDTO
 {
     public int Id { get; set; }
 
-    [Required, MaxLength(150)]
+    [Required, StringLength(150, MinimumLength = 2)]
     public string Naziv { get; set; } = string.Empty;
 
-    [MaxLength(150)]
+    [StringLength(150)]
     public string? Naselje { get; set; }
 
-    [Required, MaxLength(20)]
+    [Required]
     public string Status { get; set; } = "U obradi";
 }

@@ -14,80 +14,114 @@ public class PromocijaController : ControllerBase
     public PromocijaController(Context context) => _context = context;
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll([FromQuery] string? status)
     {
-        var data = await _context.Promocije.AsNoTracking().Include(x => x.Linije)
-            .Select(x => ToDto(x)).ToListAsync();
-        return Ok(data);
+        try
+        {
+            var q = _context.Promocije.AsNoTracking().Include(x => x.Linije).AsQueryable();
+            if (!string.IsNullOrWhiteSpace(status)) q = q.Where(x => x.Status == status);
+            var data = await q.OrderBy(x => x.Id).ToListAsync();
+            return Ok(data.Select(ToDto));
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var x = await _context.Promocije.Include(p => p.Linije)
-            .FirstOrDefaultAsync(p => p.Id == id);
-        return x is null ? NotFound() : Ok(ToDto(x));
+        try
+        {
+            var x = await _context.Promocije.AsNoTracking().Include(p => p.Linije)
+                .FirstOrDefaultAsync(p => p.Id == id);
+            return x is null ? NotFound() : Ok(ToDto(x));
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpPost]
     public async Task<IActionResult> Create(PromocijaDTO dto)
     {
-        var error = await Validate(dto);
-        if (error is not null) return BadRequest(error);
-
-        var x = new Promocija
+        try
         {
-            Naziv = dto.Naziv,
-            Opis = dto.Opis,
-            ProcenatPopusta = dto.ProcenatPopusta,
-            DatumOd = dto.DatumOd,
-            DatumDo = dto.DatumDo,
-            Status = dto.Status,
-            Linije = dto.LinijaIds.Distinct().Select(id => new PromocijaVaziZaLiniju
+            var error = await Validate(dto);
+            if (error != null) return BadRequest(error);
+            var x = new Promocija
             {
-                LinijaId = id
-            }).ToList()
-        };
-        _context.Promocije.Add(x);
-        await _context.SaveChangesAsync();
-        return CreatedAtAction(nameof(GetById), new { id = x.Id }, ToDto(x));
+                Naziv = dto.Naziv.Trim(),
+                Opis = dto.Opis,
+                ProcenatPopusta = dto.ProcenatPopusta,
+                DatumOd = dto.DatumOd,
+                DatumDo = dto.DatumDo,
+                Status = dto.Status,
+                Linije = dto.LinijaIds.Distinct().Select(id => new PromocijaVaziZaLiniju { LinijaId = id }).ToList()
+            };
+            _context.Promocije.Add(x);
+            await _context.SaveChangesAsync();
+            return CreatedAtAction(nameof(GetById), new { id = x.Id }, ToDto(x));
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, PromocijaDTO dto)
     {
-        var x = await _context.Promocije.Include(p => p.Linije)
-            .FirstOrDefaultAsync(p => p.Id == id);
-        if (x is null) return NotFound();
-
-        var error = await Validate(dto);
-        if (error is not null) return BadRequest(error);
-
-        x.Naziv = dto.Naziv; x.Opis = dto.Opis; x.ProcenatPopusta = dto.ProcenatPopusta;
-        x.DatumOd = dto.DatumOd; x.DatumDo = dto.DatumDo; x.Status = dto.Status;
-        _context.PromocijeVaziZaLinije.RemoveRange(x.Linije);
-        x.Linije = dto.LinijaIds.Distinct().Select(lid => new PromocijaVaziZaLiniju
+        try
         {
-            LinijaId = lid,
-            PromocijaId = id
-        }).ToList();
+            var x = await _context.Promocije.Include(p => p.Linije)
+                .FirstOrDefaultAsync(p => p.Id == id);
+            if (x is null) return NotFound();
+            var error = await Validate(dto);
+            if (error != null) return BadRequest(error);
+            x.Naziv = dto.Naziv.Trim(); x.Opis = dto.Opis;
+            x.ProcenatPopusta = dto.ProcenatPopusta; x.DatumOd = dto.DatumOd;
+            x.DatumDo = dto.DatumDo; x.Status = dto.Status;
+            _context.PromocijeVaziZaLinije.RemoveRange(x.Linije);
+            x.Linije = dto.LinijaIds.Distinct().Select(id =>
+                new PromocijaVaziZaLiniju { LinijaId = id, PromocijaId = x.Id }).ToList();
+            await _context.SaveChangesAsync();
+            return NoContent();
 
-        await _context.SaveChangesAsync();
-        return NoContent();
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id)
+    [HttpPatch("{id:int}/status")]
+    public async Task<IActionResult> ChangeStatus(int id, [FromBody] string status)
     {
-        var x = await _context.Promocije.FindAsync(id);
-        if (x is null) return NotFound();
-        _context.Promocije.Remove(x);
-        await _context.SaveChangesAsync();
-        return NoContent();
+        try
+        {
+            var x = await _context.Promocije.FindAsync(id);
+            if (x is null) return NotFound();
+            if (!ValidStatus(status)) return BadRequest("Neispravan status.");
+            x.Status = status;
+            await _context.SaveChangesAsync();
+            return NoContent();
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     private async Task<string?> Validate(PromocijaDTO dto)
     {
+        if (!ValidStatus(dto.Status)) return "Neispravan status.";
         if (dto.ProcenatPopusta <= 0 || dto.ProcenatPopusta > 100)
             return "Popust mora biti veći od 0 i najviše 100.";
         if (dto.DatumDo.Date < dto.DatumOd.Date)
@@ -99,6 +133,7 @@ public class PromocijaController : ControllerBase
         return count == ids.Count ? null : "Jedna ili više linija ne postoje.";
     }
 
+    private static bool ValidStatus(string? s) => s is "U obradi" or "Aktivan" or "Pasivan";
     private static PromocijaDTO ToDto(Promocija x) => new()
     {
         Id = x.Id,

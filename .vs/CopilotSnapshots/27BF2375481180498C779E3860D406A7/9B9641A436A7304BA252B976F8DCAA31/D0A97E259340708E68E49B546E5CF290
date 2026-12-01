@@ -1,0 +1,156 @@
+﻿using Microsoft.EntityFrameworkCore.Migrations;
+
+#nullable disable
+
+namespace IIS_Backend.Migrations
+{
+    public partial class SynchronizeLegacyVozicSchema : Migration
+    {
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.Sql(@"
+IF COL_LENGTH('dbo.Rezervacija', 'ImePutnika') IS NULL
+    ALTER TABLE dbo.Rezervacija ADD ImePutnika nvarchar(100) NOT NULL CONSTRAINT DF_Rezervacija_ImePutnika DEFAULT(N'');
+IF COL_LENGTH('dbo.Rezervacija', 'PrezimePutnika') IS NULL
+    ALTER TABLE dbo.Rezervacija ADD PrezimePutnika nvarchar(100) NOT NULL CONSTRAINT DF_Rezervacija_PrezimePutnika DEFAULT(N'');
+IF COL_LENGTH('dbo.Rezervacija', 'Email') IS NULL
+    ALTER TABLE dbo.Rezervacija ADD Email nvarchar(254) NOT NULL CONSTRAINT DF_Rezervacija_Email DEFAULT(N'');
+IF COL_LENGTH('dbo.Rezervacija', 'BrojPutnika') IS NULL
+    ALTER TABLE dbo.Rezervacija ADD BrojPutnika int NOT NULL CONSTRAINT DF_Rezervacija_BrojPutnika DEFAULT(1);
+");
+
+            migrationBuilder.Sql(@"
+IF OBJECT_ID('dbo.Putnik', 'U') IS NOT NULL
+BEGIN
+    UPDATE r
+    SET r.ImePutnika = COALESCE(NULLIF(p.ime, N''), r.ImePutnika),
+        r.PrezimePutnika = COALESCE(NULLIF(p.prezime, N''), r.PrezimePutnika),
+        r.Email = LOWER(COALESCE(NULLIF(p.email, N''), r.Email))
+    FROM dbo.Rezervacija r
+    INNER JOIN dbo.Putnik p ON p.ID = r.PutnikID;
+END;
+
+IF OBJECT_ID('dbo.StavkaRezervacije', 'U') IS NOT NULL
+BEGIN
+    UPDATE r
+    SET r.BrojPutnika = COALESCE((
+        SELECT SUM(s.brojPutnika)
+        FROM dbo.StavkaRezervacije s
+        WHERE s.RezervacijaID = r.ID
+    ), r.BrojPutnika)
+    FROM dbo.Rezervacija r;
+END;
+");
+
+            migrationBuilder.Sql(@"
+IF OBJECT_ID('dbo.Vozilo', 'U') IS NULL
+    CREATE TABLE dbo.Vozilo (Id int IDENTITY(1,1) NOT NULL CONSTRAINT PK_Vozilo PRIMARY KEY, Naziv nvarchar(100) NOT NULL);
+");
+            migrationBuilder.Sql(@"
+IF OBJECT_ID('dbo.TipMesta', 'U') IS NULL
+    CREATE TABLE dbo.TipMesta (Id int IDENTITY(1,1) NOT NULL CONSTRAINT PK_TipMesta PRIMARY KEY, Naziv nvarchar(80) NOT NULL);
+");
+            migrationBuilder.Sql(@"
+IF COL_LENGTH('dbo.Polazak', 'VoziloId') IS NULL
+    ALTER TABLE dbo.Polazak ADD VoziloId int NULL;
+");
+            migrationBuilder.Sql(@"
+IF OBJECT_ID('dbo.Mesta', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Mesta (
+        Id int IDENTITY(1,1) NOT NULL CONSTRAINT PK_Mesta PRIMARY KEY,
+        Oznaka nvarchar(20) NOT NULL,
+        Zauzeto bit NOT NULL CONSTRAINT DF_Mesta_Zauzeto DEFAULT(0),
+        Kapacitet int NOT NULL CONSTRAINT DF_Mesta_Kapacitet DEFAULT(1),
+        VoziloId int NOT NULL,
+        TipMestaId int NOT NULL,
+        CONSTRAINT CK_Mesta_Kapacitet CHECK (Kapacitet > 0),
+        CONSTRAINT FK_Mesta_Vozilo_VoziloId FOREIGN KEY (VoziloId) REFERENCES dbo.Vozilo(Id) ON DELETE CASCADE,
+        CONSTRAINT FK_Mesta_TipMesta_TipMestaId FOREIGN KEY (TipMestaId) REFERENCES dbo.TipMesta(Id)
+    );
+END;
+");
+            migrationBuilder.Sql(@"
+IF OBJECT_ID('dbo.RezervisanaMesta', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.RezervisanaMesta (
+        Id int IDENTITY(1,1) NOT NULL CONSTRAINT PK_RezervisanaMesta PRIMARY KEY,
+        RezervacijaId int NOT NULL,
+        MestoId int NOT NULL,
+        Kolicina int NOT NULL CONSTRAINT DF_RezervisanaMesta_Kolicina DEFAULT(1),
+        CONSTRAINT CK_RezervisanaMesta_Kolicina CHECK (Kolicina > 0),
+        CONSTRAINT FK_RezervisanaMesta_Rezervacija_RezervacijaId FOREIGN KEY (RezervacijaId) REFERENCES dbo.Rezervacija(Id) ON DELETE CASCADE,
+        CONSTRAINT FK_RezervisanaMesta_Mesto_MestoId FOREIGN KEY (MestoId) REFERENCES dbo.Mesta(Id)
+    );
+END;
+");
+            migrationBuilder.Sql(@"
+IF NOT EXISTS (SELECT 1 FROM dbo.TipMesta WHERE Naziv = N'Standard')
+    INSERT dbo.TipMesta (Naziv) VALUES (N'Standard');
+
+DECLARE @TipMestaId int = (SELECT TOP (1) Id FROM dbo.TipMesta WHERE Naziv = N'Standard');
+DECLARE @PolazakId int;
+DECLARE @VoziloId int;
+DECLARE @Kapacitet int;
+DECLARE @SeatNumber int;
+DECLARE PolazakCursor CURSOR LOCAL FAST_FORWARD FOR
+    SELECT ID, ISNULL(kapacitet, 1) FROM dbo.Polazak WHERE VoziloId IS NULL;
+
+OPEN PolazakCursor;
+FETCH NEXT FROM PolazakCursor INTO @PolazakId, @Kapacitet;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    INSERT dbo.Vozilo (Naziv) VALUES (CONCAT(N'Vozilo - polazak ', @PolazakId));
+    SET @VoziloId = CONVERT(int, SCOPE_IDENTITY());
+    UPDATE dbo.Polazak SET VoziloId = @VoziloId WHERE ID = @PolazakId;
+
+    SET @SeatNumber = 1;
+    WHILE @SeatNumber <= @Kapacitet
+    BEGIN
+        IF NOT EXISTS (SELECT 1 FROM dbo.Mesta WHERE VoziloId = @VoziloId AND Oznaka = CONCAT(N'S', @SeatNumber))
+            INSERT dbo.Mesta (Oznaka, Zauzeto, Kapacitet, VoziloId, TipMestaId)
+            VALUES (CONCAT(N'S', @SeatNumber), 0, 1, @VoziloId, @TipMestaId);
+        SET @SeatNumber += 1;
+    END;
+
+    FETCH NEXT FROM PolazakCursor INTO @PolazakId, @Kapacitet;
+END;
+CLOSE PolazakCursor;
+DEALLOCATE PolazakCursor;
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Mesta_VoziloId_Oznaka' AND object_id = OBJECT_ID('dbo.Mesta'))
+    CREATE UNIQUE INDEX IX_Mesta_VoziloId_Oznaka ON dbo.Mesta(VoziloId, Oznaka);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_RezervisanaMesta_RezervacijaId_MestoId' AND object_id = OBJECT_ID('dbo.RezervisanaMesta'))
+    CREATE UNIQUE INDEX IX_RezervisanaMesta_RezervacijaId_MestoId ON dbo.RezervisanaMesta(RezervacijaId, MestoId);
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Polazak_Vozilo_VoziloId')
+    ALTER TABLE dbo.Polazak ADD CONSTRAINT FK_Polazak_Vozilo_VoziloId FOREIGN KEY (VoziloId) REFERENCES dbo.Vozilo(Id);
+");
+        }
+
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.Sql(@"
+IF EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Polazak_Vozilo_VoziloId')
+    ALTER TABLE dbo.Polazak DROP CONSTRAINT FK_Polazak_Vozilo_VoziloId;
+IF COL_LENGTH('dbo.Polazak', 'VoziloId') IS NOT NULL
+    ALTER TABLE dbo.Polazak DROP COLUMN VoziloId;
+IF OBJECT_ID('dbo.RezervisanaMesta', 'U') IS NOT NULL
+    DROP TABLE dbo.RezervisanaMesta;
+IF OBJECT_ID('dbo.Mesta', 'U') IS NOT NULL
+    DROP TABLE dbo.Mesta;
+IF OBJECT_ID('dbo.TipMesta', 'U') IS NOT NULL
+    DROP TABLE dbo.TipMesta;
+IF OBJECT_ID('dbo.Vozilo', 'U') IS NOT NULL
+    DROP TABLE dbo.Vozilo;
+IF COL_LENGTH('dbo.Rezervacija', 'BrojPutnika') IS NOT NULL
+    ALTER TABLE dbo.Rezervacija DROP COLUMN BrojPutnika;
+IF COL_LENGTH('dbo.Rezervacija', 'Email') IS NOT NULL
+    ALTER TABLE dbo.Rezervacija DROP COLUMN Email;
+IF COL_LENGTH('dbo.Rezervacija', 'PrezimePutnika') IS NOT NULL
+    ALTER TABLE dbo.Rezervacija DROP COLUMN PrezimePutnika;
+IF COL_LENGTH('dbo.Rezervacija', 'ImePutnika') IS NOT NULL
+    ALTER TABLE dbo.Rezervacija DROP COLUMN ImePutnika;
+");
+        }
+    }
+}

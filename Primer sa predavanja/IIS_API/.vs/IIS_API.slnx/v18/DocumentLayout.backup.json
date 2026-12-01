@@ -1,9 +1,29 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API\\",
+  "WorkspaceRootPath": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{145AA88A-0407-76B3-E43B-4C1DCA2DADB5}|IIS_API.DataAccess\\IIS_API.DataAccess.csproj|c:\\users\\nik0la2\\bob\\iis\\iis_api\\iis_api.dataaccess\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|c:\\users\\nik0la2\\bob\\iis\\primer sa predavanja\\iis_api\\iis_api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|solutionrelative:iis_api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|c:\\users\\nik0la2\\bob\\iis\\primer sa predavanja\\iis_api\\iis_api\\iis_api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|solutionrelative:iis_api\\iis_api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|c:\\users\\nik0la2\\bob\\iis\\primer sa predavanja\\iis_api\\iis_api\\iis_api.csproj.backup.tmp||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|solutionrelative:iis_api\\iis_api.csproj.backup.tmp||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|c:\\users\\nik0la2\\bob\\iis\\primer sa predavanja\\iis_api\\iis_api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|solutionrelative:iis_api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|c:\\users\\nik0la2\\bob\\iis\\primer sa predavanja\\iis_api\\iis_api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7183CAF0-1BA0-AB55-E6BA-F5C700EDA06A}|IIS_API\\IIS_API.csproj|solutionrelative:iis_api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{145AA88A-0407-76B3-E43B-4C1DCA2DADB5}|IIS_API.DataAccess\\IIS_API.DataAccess.csproj|c:\\users\\nik0la2\\bob\\iis\\primer sa predavanja\\iis_api\\iis_api.dataaccess\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{145AA88A-0407-76B3-E43B-4C1DCA2DADB5}|IIS_API.DataAccess\\IIS_API.DataAccess.csproj|solutionrelative:iis_api.dataaccess\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -14,17 +34,87 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IIS_API.http",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\IIS_API.http",
+              "RelativeDocumentMoniker": "IIS_API\\IIS_API.http",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\IIS_API.http",
+              "RelativeToolTip": "IIS_API\\IIS_API.http",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAzwBIAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-11-30T19:58:33.616Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IIS_API.csproj.Backup.tmp",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\IIS_API.csproj.Backup.tmp",
+              "RelativeDocumentMoniker": "IIS_API\\IIS_API.csproj.Backup.tmp",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\IIS_API.csproj.Backup.tmp",
+              "RelativeToolTip": "IIS_API\\IIS_API.csproj.Backup.tmp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-30T19:58:31.806Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "IIS_API\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\Properties\\launchSettings.json",
+              "RelativeToolTip": "IIS_API\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-30T19:58:16.645Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\Program.cs",
+              "RelativeDocumentMoniker": "IIS_API\\Program.cs",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\Program.cs",
+              "RelativeToolTip": "IIS_API\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T19:58:06.797Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\appsettings.json",
+              "RelativeDocumentMoniker": "IIS_API\\appsettings.json",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API\\appsettings.json",
+              "RelativeToolTip": "IIS_API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-30T19:57:34.86Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "Context.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API\\IIS_API.DataAccess\\Context.cs",
+              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API.DataAccess\\Context.cs",
               "RelativeDocumentMoniker": "IIS_API.DataAccess\\Context.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS_API\\IIS_API.DataAccess\\Context.cs",
+              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\Primer sa predavanja\\IIS_API\\IIS_API.DataAccess\\Context.cs",
               "RelativeToolTip": "IIS_API.DataAccess\\Context.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADgAAAAAAAAAAADwvxQAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-29T18:04:13.296Z",
               "EditorCaption": "",

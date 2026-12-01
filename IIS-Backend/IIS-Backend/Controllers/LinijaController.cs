@@ -14,114 +14,139 @@ public class LinijaController : ControllerBase
     public LinijaController(Context context) => _context = context;
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll([FromQuery] string? status)
     {
-        var items = await _context.Linije.AsNoTracking()
-            .Include(x => x.Stajalista)
-            .OrderBy(x => x.Id).ToListAsync();
-        return Ok(items.Select(ToDto));
+        try
+        {
+            var q = _context.Linije.AsNoTracking().Include(x => x.Stajalista)
+                .ThenInclude(x => x.Stanica).AsQueryable();
+            if (!string.IsNullOrWhiteSpace(status)) q = q.Where(x => x.Status == status);
+            var rows = await q.OrderBy(x => x.Id).ToListAsync();
+            return Ok(rows.Select(ToDto));
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var item = await _context.Linije.AsNoTracking()
-            .Include(x => x.Stajalista)
-            .FirstOrDefaultAsync(x => x.Id == id);
-        return item is null ? NotFound() : Ok(ToDto(item));
+        try
+        {
+            var x = await _context.Linije.AsNoTracking().Include(x => x.Stajalista)
+                .FirstOrDefaultAsync(x => x.Id == id);
+            return x is null ? NotFound() : Ok(ToDto(x));
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpPost]
     public async Task<IActionResult> Create(LinijaDTO dto)
     {
-        var error = await Validate(dto);
-        if (error is not null) return BadRequest(error);
-
-        var item = new Linija
+        try
         {
-            Naziv = dto.Naziv,
-            Opis = dto.Opis,
-            RokIzmene = dto.RokIzmene,
-            PolaznaStanicaId = dto.PolaznaStanicaId,
-            DolaznaStanicaId = dto.DolaznaStanicaId,
-            VrstaLinijeId = dto.VrstaLinijeId,
-            Status = dto.Status,
-            Stajalista = dto.Stajalista.Select(s => new Stajaliste
+            var error = await Validate(dto);
+            if (error != null) return BadRequest(error);
+            var x = new Linija
             {
-                StanicaId = s.StanicaId,
-                Redosled = s.Redosled
-            }).ToList()
-        };
-        _context.Linije.Add(item);
-        await _context.SaveChangesAsync();
-        return CreatedAtAction(nameof(GetById), new { id = item.Id }, ToDto(item));
+                Naziv = dto.Naziv.Trim(),
+                Opis = dto.Opis,
+                RokIzmene = dto.RokIzmene,
+                PolaznaStanicaId = dto.PolaznaStanicaId,
+                DolaznaStanicaId = dto.DolaznaStanicaId,
+                VrstaLinijeId = dto.VrstaLinijeId,
+                Status = dto.Status,
+                Stajalista = dto.Stajalista.OrderBy(s => s.Redosled).Select(s =>
+                    new Stajaliste { StanicaId = s.StanicaId, Redosled = s.Redosled }).ToList()
+            };
+            _context.Linije.Add(x);
+            await _context.SaveChangesAsync();
+            return CreatedAtAction(nameof(GetById), new { id = x.Id }, ToDto(x));
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, LinijaDTO dto)
     {
-        var item = await _context.Linije.Include(x => x.Stajalista)
-            .FirstOrDefaultAsync(x => x.Id == id);
-        if (item is null) return NotFound();
-
-        var error = await Validate(dto);
-        if (error is not null) return BadRequest(error);
-
-        item.Naziv = dto.Naziv; item.Opis = dto.Opis; item.RokIzmene = dto.RokIzmene;
-        item.PolaznaStanicaId = dto.PolaznaStanicaId;
-        item.DolaznaStanicaId = dto.DolaznaStanicaId;
-        item.VrstaLinijeId = dto.VrstaLinijeId; item.Status = dto.Status;
-
-        _context.Stajalista.RemoveRange(item.Stajalista);
-        item.Stajalista = dto.Stajalista.Select(s => new Stajaliste
+        try
         {
-            LinijaId = id,
-            StanicaId = s.StanicaId,
-            Redosled = s.Redosled
-        }).ToList();
+            var x = await _context.Linije.Include(l => l.Stajalista).FirstOrDefaultAsync(l => l.Id == id);
+            if (x is null) return NotFound();
+            var error = await Validate(dto);
+            if (error != null) return BadRequest(error);
 
-        await _context.SaveChangesAsync();
-        return NoContent();
+            x.Naziv = dto.Naziv.Trim(); x.Opis = dto.Opis; x.RokIzmene = dto.RokIzmene;
+            x.PolaznaStanicaId = dto.PolaznaStanicaId; x.DolaznaStanicaId = dto.DolaznaStanicaId;
+            x.VrstaLinijeId = dto.VrstaLinijeId; x.Status = dto.Status;
+
+            _context.Stajalista.RemoveRange(x.Stajalista);
+            x.Stajalista = dto.Stajalista.OrderBy(s => s.Redosled).Select(s =>
+                new Stajaliste { LinijaId = id, StanicaId = s.StanicaId, Redosled = s.Redosled }).ToList();
+
+            await _context.SaveChangesAsync();
+            return NoContent();
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id)
+    [HttpPatch("{id:int}/status")]
+    public async Task<IActionResult> ChangeStatus(int id, [FromBody] string status)
     {
-        var item = await _context.Linije.FindAsync(id);
-        if (item is null) return NotFound();
-        _context.Linije.Remove(item);
-        try { await _context.SaveChangesAsync(); }
-        catch (DbUpdateException) { return Conflict("Linija ima povezane polaske i ne može biti obrisana."); }
-        return NoContent();
+        try
+        {
+            var x = await _context.Linije.FindAsync(id);
+            if (x is null) return NotFound();
+            if (!ValidStatus(status)) return BadRequest("Neispravan status.");
+            x.Status = status;
+            await _context.SaveChangesAsync();
+            return NoContent();
+
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
     }
 
     private async Task<string?> Validate(LinijaDTO dto)
     {
+        if (!ValidStatus(dto.Status)) return "Neispravan status.";
         if (dto.PolaznaStanicaId == dto.DolaznaStanicaId)
             return "Polazna i dolazna stanica moraju biti različite.";
-
-        var stops = dto.Stajalista.OrderBy(x => x.Redosled).ToList();
-        if (stops.Count < 2)
-            return "Lista stajališta mora sadržati najmanje polaznu i dolaznu stanicu.";
-        if (stops.Select(x => x.Redosled).Distinct().Count() != stops.Count ||
-            stops.Select(x => x.StanicaId).Distinct().Count() != stops.Count)
+        if (dto.RokIzmene < 0) return "Rok izmene ne može biti negativan.";
+        var stops = dto.Stajalista.OrderBy(s => s.Redosled).ToList();
+        if (stops.Count < 2) return "Linija mora imati najmanje polazno i dolazno stajalište.";
+        if (stops.Select(s => s.Redosled).Distinct().Count() != stops.Count ||
+            stops.Select(s => s.StanicaId).Distinct().Count() != stops.Count)
             return "Redosled i stanice moraju biti jedinstveni.";
         if (stops.First().StanicaId != dto.PolaznaStanicaId ||
             stops.Last().StanicaId != dto.DolaznaStanicaId)
-            return "Lista stajališta mora početi polaznom i završiti dolaznom stanicom.";
-        if (stops.Any(x => x.Redosled < 1))
-            return "Redosled mora biti pozitivan.";
-
-        var ids = stops.Select(x => x.StanicaId).Distinct().ToList();
-        var count = await _context.Stanice.CountAsync(x => ids.Contains(x.Id));
-        if (count != ids.Count) return "Jedna ili više stanica ne postoje.";
-
-        if (!await _context.VrsteLinija.AnyAsync(x => x.Id == dto.VrstaLinijeId))
+            return "Prvo stajalište mora biti polazna, a poslednje dolazna stanica.";
+        var ids = stops.Select(s => s.StanicaId).ToList();
+        if (await _context.Stanice.CountAsync(s => ids.Contains(s.Id) && s.Status == "Aktivan") != ids.Count)
+            return "Sve stanice na liniji moraju postojati i biti aktivne.";
+        if (!await _context.VrsteLinija.AnyAsync(v => v.Id == dto.VrstaLinijeId))
             return "Vrsta linije ne postoji.";
-
         return null;
     }
 
+    private static bool ValidStatus(string? s) => s is "U obradi" or "Aktivan" or "Pasivan";
     private static LinijaDTO ToDto(Linija x) => new()
     {
         Id = x.Id,

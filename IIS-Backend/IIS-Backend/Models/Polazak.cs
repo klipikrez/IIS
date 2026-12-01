@@ -8,4 +8,10 @@ public class Polazak
     public DateTime VremeDolaska { get; set; }
     public int LinijaId { get; set; }
     public Linija Linija { get; set; } = null!;
+
+    // Vozilo i fizička mesta služe za proveru raspoloživosti sedišta.
+    public int? VoziloId { get; set; }
+    public Vozilo? Vozilo { get; set; }
+
+    public ICollection<Rezervacija> Rezervacije { get; set; } = new List<Rezervacija>();
 }
