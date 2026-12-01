@@ -1,3 +1,5 @@
+using IIS_Backend.Models;
+
 namespace ZeleznicaAPI.Models;
 
 public class Linija
@@ -21,4 +23,7 @@ public class Linija
     public ICollection<Stajaliste> Stajalista { get; set; } = new List<Stajaliste>();
     public ICollection<Polazak> Polasci { get; set; } = new List<Polazak>();
     public ICollection<PromocijaVaziZaLiniju> Promocije { get; set; } = new List<PromocijaVaziZaLiniju>();
+
+    public ICollection<Cenovnik> Cenovnici { get; set; } = new List<Cenovnik>();
+    public ICollection<PretplatnaKarta> PretplatneKarte { get; set; } = new List<PretplatnaKarta>();
 }

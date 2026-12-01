@@ -1,3 +1,5 @@
+using IIS_Backend.Models;
+
 namespace ZeleznicaAPI.Models;
 
 public class Rezervacija
@@ -18,5 +20,13 @@ public class Rezervacija
     public int PolazakId { get; set; }
     public Polazak Polazak { get; set; } = null!;
 
+    public Karta? Karta { get; set; }
+
+    public PromoKod? PromoKod { get; set; }
+
+
     public ICollection<RezervisanaMesta> RezervisanaMesta { get; set; } = new List<RezervisanaMesta>();
+    public ICollection<StavkaRezervacije> StavkeRezervacije { get; set; } = new List<StavkaRezervacije>();
+
+
 }

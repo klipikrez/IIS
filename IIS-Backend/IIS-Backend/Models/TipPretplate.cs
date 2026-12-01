@@ -1,0 +1,16 @@
+﻿namespace IIS_Backend.Models
+{
+    public class TipPretplate
+    {
+        public int Id { get; set; }
+
+        public string Naziv { get; set; } = string.Empty;
+
+        public int TrajanjeDana { get; set; }
+
+        public string Status { get; set; } = "U obradi";
+
+        public ICollection<Cenovnik> Cenovnici { get; set; } = new List<Cenovnik>();
+        public ICollection<PretplatnaKarta> PretplatneKarte { get; set; } = new List<PretplatnaKarta>();
+    }
+}

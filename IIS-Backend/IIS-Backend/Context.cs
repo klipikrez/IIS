@@ -1,3 +1,4 @@
+using IIS_Backend.Models;
 using Microsoft.EntityFrameworkCore;
 using ZeleznicaAPI.Models;
 
@@ -20,6 +21,18 @@ namespace IIS_Backend
         public DbSet<Mesto> Mesta => Set<Mesto>();
         public DbSet<Rezervacija> Rezervacije => Set<Rezervacija>();
         public DbSet<RezervisanaMesta> RezervisanaMesta => Set<RezervisanaMesta>();
+
+        //Moji DBSETOVI (samo da znamo ako treba nesto da se menja
+        public DbSet<KategorijaPutnika> KategorijePutnika => Set<KategorijaPutnika>();
+        public DbSet<TipPretplate> TipoviPretplate => Set<TipPretplate>();
+        public DbSet<Valuta> Valute => Set<Valuta>();
+        public DbSet<Putnik> Putnici => Set<Putnik>();
+        public DbSet<Cenovnik> Cenovnici => Set<Cenovnik>();
+        public DbSet<PretplatnaKarta> PretplatneKarte => Set<PretplatnaKarta>();
+
+        public DbSet<StavkaRezervacije> StavkeRezervacije => Set<StavkaRezervacije>();
+        public DbSet<Karta> Karte => Set<Karta>();
+        public DbSet<PromoKod> PromoKodovi => Set<PromoKod>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -50,7 +63,7 @@ namespace IIS_Backend
                     "[PolaznaStanicaId] <> [DolaznaStanicaId]"));
                 e.HasKey(x => x.Id);
                 e.Property(x => x.Naziv).HasMaxLength(150).IsRequired();
-                e.Property(x => x.Opis).HasMaxLength(500);
+                e.Property(x => x.Opis).HasMaxLength(255);
                 e.Property(x => x.Status).HasMaxLength(20).IsRequired();
 
                 e.HasOne(x => x.PolaznaStanica).WithMany(x => x.PolazneLinije)
@@ -169,6 +182,290 @@ namespace IIS_Backend
                 e.HasOne(x => x.Mesto).WithMany(x => x.Rezervacije)
                     .HasForeignKey(x => x.MestoId).OnDelete(DeleteBehavior.Restrict);
                 e.HasIndex(x => new { x.RezervacijaId, x.MestoId }).IsUnique();
+            });
+
+            modelBuilder.Entity<KategorijaPutnika>(e =>
+            {
+                e.ToTable("KategorijaPutnika", t =>
+                {
+                    t.HasCheckConstraint("CK_KategorijaPutnika_Godine",
+                        "([minimalneGodine] IS NULL OR [minimalneGodine] >= 0) AND " +
+                        "([maksimalneGodine] IS NULL OR [maksimalneGodine] >= 0) AND " +
+                        "([minimalneGodine] IS NULL OR [maksimalneGodine] IS NULL OR " +
+                        "[minimalneGodine] <= [maksimalneGodine])");
+
+                    t.HasCheckConstraint("CK_KategorijaPutnika_Status",
+                        "[status] IN (N'Pasivan', N'Aktivan', N'U obradi')");
+                });
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.Naziv).HasMaxLength(100).IsRequired();
+                e.Property(x => x.Status).HasMaxLength(20).IsRequired()
+                    .HasDefaultValue("U obradi");
+
+                e.HasIndex(x => x.Naziv).IsUnique();
+            });
+
+            modelBuilder.Entity<TipPretplate>(e =>
+            {
+                e.ToTable("TipPretplate", t =>
+                {
+                    t.HasCheckConstraint("CK_TipPretplate_Trajanje",
+                        "[trajanjeDana] IN (7, 14, 30)");
+
+                    t.HasCheckConstraint("CK_TipPretplate_Status",
+                        "[status] IN (N'Pasivan', N'Aktivan', N'U obradi')");
+                });
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.Naziv).HasMaxLength(100).IsRequired();
+                e.Property(x => x.Status).HasMaxLength(20).IsRequired()
+                    .HasDefaultValue("U obradi");
+
+                e.HasIndex(x => x.Naziv).IsUnique();
+            });
+
+            modelBuilder.Entity<Valuta>(e =>
+            {
+                e.ToTable("Valuta", t =>
+                {
+                    t.HasCheckConstraint("CK_Valuta_Status",
+                        "[status] IN (N'Pasivan', N'Aktivan', N'U obradi')");
+                });
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.Naziv).HasMaxLength(100).IsRequired();
+
+                e.Property(x => x.Oznaka)
+                    .HasColumnType("char(3)")
+                    .IsRequired();
+
+                e.Property(x => x.Status).HasMaxLength(20).IsRequired()
+                    .HasDefaultValue("U obradi");
+
+                e.HasIndex(x => x.Oznaka).IsUnique();
+            });
+
+            modelBuilder.Entity<Putnik>(e =>
+            {
+                e.ToTable("Putnik", t =>
+                {
+                    t.HasCheckConstraint("CK_Putnik_Email",
+                        "[email] LIKE N'%_@_%._%'");
+                });
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.Ime).HasMaxLength(100).IsRequired();
+                e.Property(x => x.Prezime).HasMaxLength(100).IsRequired();
+                e.Property(x => x.Email).HasMaxLength(254).IsRequired();
+
+                e.Property(x => x.EmailPotvrdjen)
+                    .HasDefaultValue(false);
+
+                e.HasIndex(x => x.Email).IsUnique();
+            });
+
+            modelBuilder.Entity<Cenovnik>(e =>
+            {
+                e.ToTable("Cenovnik", t =>
+                {
+                    t.HasCheckConstraint("CK_Cenovnik_Cena",
+                        "[cena] >= 0");
+
+                    t.HasCheckConstraint("CK_Cenovnik_Datumi",
+                        "[datumVazenjaDo] IS NULL OR [datumVazenjaDo] >= [datumVazenjaOd]");
+
+                    t.HasCheckConstraint("CK_Cenovnik_Status",
+                        "[status] IN (N'Pasivan', N'Aktivan', N'U obradi')");
+                });
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.Cena).HasPrecision(12, 2);
+
+                e.Property(x => x.Status).HasMaxLength(20).IsRequired()
+                    .HasDefaultValue("U obradi");
+                e.Property(x => x.DatumVazenjaOd)
+                    .HasColumnType("date");
+
+                e.Property(x => x.DatumVazenjaDo)
+                    .HasColumnType("date");
+
+                e.HasOne(x => x.Linija)
+                    .WithMany()
+                    .HasForeignKey(x => x.LinijaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(x => x.KategorijaPutnika)
+                    .WithMany(x => x.Cenovnici)
+                    .HasForeignKey(x => x.KategorijaPutnikaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(x => x.TipPretplate)
+                    .WithMany(x => x.Cenovnici)
+                    .HasForeignKey(x => x.TipPretplateId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(x => x.Valuta)
+                    .WithMany(x => x.Cenovnici)
+                    .HasForeignKey(x => x.ValutaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<PretplatnaKarta>(e =>
+            {
+                e.ToTable("PretplatnaKarta", t =>
+                {
+                    t.HasCheckConstraint("CK_PretplatnaKarta_Cena",
+                        "[ukupnaCena] >= 0");
+
+                    t.HasCheckConstraint("CK_PretplatnaKarta_Datumi",
+                        "[datumIsteka] >= [datumPocetka]");
+
+                    t.HasCheckConstraint("CK_PretplatnaKarta_Status",
+                        "[status] IN (N'Istekla', N'Otkazana', N'Pasivna', N'Aktivna')");
+                });
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.BrojKarte)
+                    .HasMaxLength(40)
+                    .IsUnicode(false)
+                    .IsRequired();
+
+                e.Property(x => x.UkupnaCena).HasPrecision(12, 2);
+
+                e.Property(x => x.Status).HasMaxLength(20).IsRequired()
+                    .HasDefaultValue("Aktivna");
+
+                e.Property(x => x.DatumKupovine)
+                    .HasDefaultValueSql("SYSDATETIME()");
+
+                e.HasIndex(x => x.BrojKarte).IsUnique();
+
+                e.HasOne(x => x.Putnik)
+                    .WithMany()
+                    .HasForeignKey(x => x.PutnikId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(x => x.Linija)
+                    .WithMany()
+                    .HasForeignKey(x => x.LinijaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(x => x.TipPretplate)
+                    .WithMany(x => x.PretplatneKarte)
+                    .HasForeignKey(x => x.TipPretplateId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(x => x.KategorijaPutnika)
+                    .WithMany(x => x.PretplatneKarte)
+                    .HasForeignKey(x => x.KategorijaPutnikaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(x => x.Cenovnik)
+                    .WithMany(x => x.PretplatneKarte)
+                    .HasForeignKey(x => x.CenovnikId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<StavkaRezervacije>(e =>
+            {
+                e.ToTable("StavkaRezervacije", t =>
+                {
+                    t.HasCheckConstraint(
+                        "CK_StavkaRezervacije_BrojPutnika",
+                        "[brojPutnika] > 0");
+
+                    t.HasCheckConstraint(
+                        "CK_StavkaRezervacije_JedinicnaCena",
+                        "[jedinicnaCena] >= 0");
+                });
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.BrojPutnika).IsRequired();
+
+                e.Property(x => x.JedinicnaCena)
+                    .HasPrecision(12, 2)
+                    .IsRequired();
+
+                e.HasOne(x => x.Rezervacija)
+                    .WithMany(x => x.StavkeRezervacije)
+                    .HasForeignKey(x => x.RezervacijaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(x => x.KategorijaPutnika)
+                    .WithMany(x => x.StavkeRezervacije)
+                    .HasForeignKey(x => x.KategorijaPutnikaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Karta>(e =>
+            {
+                e.ToTable("Karta", t =>
+                {
+                    t.HasCheckConstraint(
+                        "CK_Karta_Status",
+                        "[status] IN (N'Aktivna', N'Ponistena', N'Iskoriscena')");
+                });
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.DatumIzdavanja)
+                    .HasColumnType("datetime2(0)")
+                    .HasDefaultValueSql("SYSDATETIME()")
+                    .IsRequired();
+
+                e.Property(x => x.QrKod)
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .IsRequired();
+
+                e.HasIndex(x => x.QrKod)
+                    .IsUnique();
+
+                // RezervacijaID je UNIQUE, pa je veza 1:1.
+                e.HasOne(x => x.Rezervacija)
+                    .WithOne(x => x.Karta)
+                    .HasForeignKey<Karta>(x => x.RezervacijaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<PromoKod>(e =>
+            {
+                e.ToTable("PromoKod");
+
+                e.HasKey(x => x.Id);
+
+                e.Property(x => x.Kod)
+                    .HasMaxLength(40)
+                    .IsUnicode(false)
+                    .IsRequired();
+
+                e.Property(x => x.ProcenatPopusta)
+                    .HasPrecision(5, 2)
+                    .IsRequired();
+
+                e.Property(x => x.DatumKreiranja)
+                    .HasColumnType("datetime2(0)")
+                    .IsRequired();
+
+                e.Property(x => x.DatumIsteka)
+                    .HasColumnType("date");
+
+                e.HasIndex(x => x.Kod)
+                    .IsUnique();
+
+                // RezervacijaID je UNIQUE, pa je veza 1:1.
+                e.HasOne(x => x.Rezervacija)
+                    .WithOne(x => x.PromoKod)
+                    .HasForeignKey<PromoKod>(x => x.RezervacijaId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
         }
     }
