@@ -1,19 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using ZeleznicaAPI.Models;
 
 namespace IIS_Backend.Models
 {
     public class Cenovnik
     {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
-        public int LinijaId { get; set; }
-
-        public int KategorijaPutnikaId { get; set; }
-
-        public int? TipPretplateId { get; set; }
-
-        public int ValutaId { get; set; }
 
         public decimal Cena { get; set; }
 
@@ -25,12 +18,16 @@ namespace IIS_Backend.Models
 
         // Navigaciona svojstva
         public Linija Linija { get; set; } = null!;
+        public int LinijaId { get; set; }
 
         public KategorijaPutnika KategorijaPutnika { get; set; } = null!;
+        public int KategorijaPutnikaId { get; set; }
 
         public TipPretplate? TipPretplate { get; set; }
+        public int? TipPretplateId { get; set; }
 
         public Valuta Valuta { get; set; } = null!;
+        public int ValutaId { get; set; }
 
         public ICollection<PretplatnaKarta> PretplatneKarte { get; set; } = new List<PretplatnaKarta>();
 

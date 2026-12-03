@@ -1,7 +1,10 @@
-﻿namespace IIS_Backend.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace IIS_Backend.Models
 {
     public class TipPretplate
     {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
 
         public string Naziv { get; set; } = string.Empty;

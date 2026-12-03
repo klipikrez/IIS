@@ -46,9 +46,6 @@ namespace IIS_Backend.Migrations
                     b.Property<int>("LinijaId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("LinijaId1")
-                        .HasColumnType("int");
-
                     b.Property<string>("Status")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -68,8 +65,6 @@ namespace IIS_Backend.Migrations
 
                     b.HasIndex("LinijaId");
 
-                    b.HasIndex("LinijaId1");
-
                     b.HasIndex("TipPretplateId");
 
                     b.HasIndex("ValutaId");
@@ -81,46 +76,6 @@ namespace IIS_Backend.Migrations
                             t.HasCheckConstraint("CK_Cenovnik_Datumi", "[datumVazenjaDo] IS NULL OR [datumVazenjaDo] >= [datumVazenjaOd]");
 
                             t.HasCheckConstraint("CK_Cenovnik_Status", "[status] IN (N'Pasivan', N'Aktivan', N'U obradi')");
-                        });
-                });
-
-            modelBuilder.Entity("IIS_Backend.Models.Karta", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("DatumIzdavanja")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2(0)")
-                        .HasDefaultValueSql("SYSDATETIME()");
-
-                    b.Property<string>("QrKod")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<int>("RezervacijaId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("QrKod")
-                        .IsUnique();
-
-                    b.HasIndex("RezervacijaId")
-                        .IsUnique();
-
-                    b.ToTable("Karta", null, t =>
-                        {
-                            t.HasCheckConstraint("CK_Karta_Status", "[status] IN (N'Aktivna', N'Ponistena', N'Iskoriscena')");
                         });
                 });
 
@@ -171,12 +126,6 @@ namespace IIS_Backend.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("BrojKarte")
-                        .IsRequired()
-                        .HasMaxLength(40)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(40)");
-
                     b.Property<int>("CenovnikId")
                         .HasColumnType("int");
 
@@ -197,15 +146,6 @@ namespace IIS_Backend.Migrations
                     b.Property<int>("LinijaId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("LinijaId1")
-                        .HasColumnType("int");
-
-                    b.Property<int>("PutnikId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("PutnikId1")
-                        .HasColumnType("int");
-
                     b.Property<string>("Status")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -220,22 +160,17 @@ namespace IIS_Backend.Migrations
                         .HasPrecision(12, 2)
                         .HasColumnType("decimal(12,2)");
 
-                    b.HasKey("Id");
+                    b.Property<string>("UserEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasIndex("BrojKarte")
-                        .IsUnique();
+                    b.HasKey("Id");
 
                     b.HasIndex("CenovnikId");
 
                     b.HasIndex("KategorijaPutnikaId");
 
                     b.HasIndex("LinijaId");
-
-                    b.HasIndex("LinijaId1");
-
-                    b.HasIndex("PutnikId");
-
-                    b.HasIndex("PutnikId1");
 
                     b.HasIndex("TipPretplateId");
 
@@ -289,83 +224,6 @@ namespace IIS_Backend.Migrations
                         .IsUnique();
 
                     b.ToTable("PromoKod", (string)null);
-                });
-
-            modelBuilder.Entity("IIS_Backend.Models.Putnik", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("DatumRodjenja")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(254)
-                        .HasColumnType("nvarchar(254)");
-
-                    b.Property<bool>("EmailPotvrdjen")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bit")
-                        .HasDefaultValue(false);
-
-                    b.Property<string>("Ime")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("Prezime")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Email")
-                        .IsUnique();
-
-                    b.ToTable("Putnik", null, t =>
-                        {
-                            t.HasCheckConstraint("CK_Putnik_Email", "[email] LIKE N'%_@_%._%'");
-                        });
-                });
-
-            modelBuilder.Entity("IIS_Backend.Models.StavkaRezervacije", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("BrojPutnika")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("JedinicnaCena")
-                        .HasPrecision(12, 2)
-                        .HasColumnType("decimal(12,2)");
-
-                    b.Property<int>("KategorijaPutnikaId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("RezervacijaId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("KategorijaPutnikaId");
-
-                    b.HasIndex("RezervacijaId");
-
-                    b.ToTable("StavkaRezervacije", null, t =>
-                        {
-                            t.HasCheckConstraint("CK_StavkaRezervacije_BrojPutnika", "[brojPutnika] > 0");
-
-                            t.HasCheckConstraint("CK_StavkaRezervacije_JedinicnaCena", "[jedinicnaCena] >= 0");
-                        });
                 });
 
             modelBuilder.Entity("IIS_Backend.Models.TipPretplate", b =>
@@ -487,44 +345,6 @@ namespace IIS_Backend.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ZeleznicaAPI.Models.Mesto", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("Kapacitet")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Oznaka")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<int>("TipMestaId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("VoziloId")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("Zauzeto")
-                        .HasColumnType("bit");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TipMestaId");
-
-                    b.HasIndex("VoziloId", "Oznaka")
-                        .IsUnique();
-
-                    b.ToTable("Mesta", null, t =>
-                        {
-                            t.HasCheckConstraint("CK_Mesta_Kapacitet", "[Kapacitet] > 0");
-                        });
-                });
-
             modelBuilder.Entity("ZeleznicaAPI.Models.Polazak", b =>
                 {
                     b.Property<int>("Id")
@@ -541,20 +361,18 @@ namespace IIS_Backend.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<int?>("VoziloId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("VremeDolaska")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("VremePolaska")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("zauzetaMesta")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("LinijaId");
-
-                    b.HasIndex("VoziloId");
 
                     b.ToTable("Polazak", null, t =>
                         {
@@ -630,6 +448,9 @@ namespace IIS_Backend.Migrations
                     b.Property<int>("BrojPutnika")
                         .HasColumnType("int");
 
+                    b.Property<int>("CenovnikId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("DatumKreiranja")
                         .HasColumnType("datetime2");
 
@@ -656,8 +477,13 @@ namespace IIS_Backend.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int?>("PutnikId")
+                    b.Property<int?>("PromoKodId")
                         .HasColumnType("int");
+
+                    b.Property<string>("RezervisanaMesta")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime>("RokVazenja")
                         .HasColumnType("datetime2");
@@ -681,8 +507,6 @@ namespace IIS_Backend.Migrations
 
                     b.HasIndex("PolazakId");
 
-                    b.HasIndex("PutnikId");
-
                     b.HasIndex("ValutaId");
 
                     b.ToTable("Rezervacija", null, t =>
@@ -690,36 +514,6 @@ namespace IIS_Backend.Migrations
                             t.HasCheckConstraint("CK_Rezervacija_BrojPutnika", "[BrojPutnika] > 0");
 
                             t.HasCheckConstraint("CK_Rezervacija_Rok", "[RokVazenja] >= [DatumKreiranja]");
-                        });
-                });
-
-            modelBuilder.Entity("ZeleznicaAPI.Models.RezervisanaMesta", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("Kolicina")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MestoId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("RezervacijaId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("MestoId");
-
-                    b.HasIndex("RezervacijaId", "MestoId")
-                        .IsUnique();
-
-                    b.ToTable("RezervisanaMesta", null, t =>
-                        {
-                            t.HasCheckConstraint("CK_RezervisanaMesta_Kolicina", "[Kolicina] > 0");
                         });
                 });
 
@@ -774,42 +568,6 @@ namespace IIS_Backend.Migrations
                     b.ToTable("Stanica", (string)null);
                 });
 
-            modelBuilder.Entity("ZeleznicaAPI.Models.TipMesta", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Naziv")
-                        .IsRequired()
-                        .HasMaxLength(80)
-                        .HasColumnType("nvarchar(80)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("TipMesta", (string)null);
-                });
-
-            modelBuilder.Entity("ZeleznicaAPI.Models.Vozilo", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Naziv")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Vozilo", (string)null);
-                });
-
             modelBuilder.Entity("ZeleznicaAPI.Models.VrstaLinije", b =>
                 {
                     b.Property<int>("Id")
@@ -846,14 +604,10 @@ namespace IIS_Backend.Migrations
                         .IsRequired();
 
                     b.HasOne("ZeleznicaAPI.Models.Linija", "Linija")
-                        .WithMany()
+                        .WithMany("Cenovnici")
                         .HasForeignKey("LinijaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("ZeleznicaAPI.Models.Linija", null)
-                        .WithMany("Cenovnici")
-                        .HasForeignKey("LinijaId1");
 
                     b.HasOne("IIS_Backend.Models.TipPretplate", "TipPretplate")
                         .WithMany("Cenovnici")
@@ -875,17 +629,6 @@ namespace IIS_Backend.Migrations
                     b.Navigation("Valuta");
                 });
 
-            modelBuilder.Entity("IIS_Backend.Models.Karta", b =>
-                {
-                    b.HasOne("ZeleznicaAPI.Models.Rezervacija", "Rezervacija")
-                        .WithOne("Karta")
-                        .HasForeignKey("IIS_Backend.Models.Karta", "RezervacijaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Rezervacija");
-                });
-
             modelBuilder.Entity("IIS_Backend.Models.PretplatnaKarta", b =>
                 {
                     b.HasOne("IIS_Backend.Models.Cenovnik", "Cenovnik")
@@ -901,24 +644,10 @@ namespace IIS_Backend.Migrations
                         .IsRequired();
 
                     b.HasOne("ZeleznicaAPI.Models.Linija", "Linija")
-                        .WithMany()
+                        .WithMany("PretplatneKarte")
                         .HasForeignKey("LinijaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("ZeleznicaAPI.Models.Linija", null)
-                        .WithMany("PretplatneKarte")
-                        .HasForeignKey("LinijaId1");
-
-                    b.HasOne("IIS_Backend.Models.Putnik", "Putnik")
-                        .WithMany()
-                        .HasForeignKey("PutnikId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("IIS_Backend.Models.Putnik", null)
-                        .WithMany("PretplatneKarte")
-                        .HasForeignKey("PutnikId1");
 
                     b.HasOne("IIS_Backend.Models.TipPretplate", "TipPretplate")
                         .WithMany("PretplatneKarte")
@@ -932,8 +661,6 @@ namespace IIS_Backend.Migrations
 
                     b.Navigation("Linija");
 
-                    b.Navigation("Putnik");
-
                     b.Navigation("TipPretplate");
                 });
 
@@ -944,25 +671,6 @@ namespace IIS_Backend.Migrations
                         .HasForeignKey("IIS_Backend.Models.PromoKod", "RezervacijaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.Navigation("Rezervacija");
-                });
-
-            modelBuilder.Entity("IIS_Backend.Models.StavkaRezervacije", b =>
-                {
-                    b.HasOne("IIS_Backend.Models.KategorijaPutnika", "KategorijaPutnika")
-                        .WithMany("StavkeRezervacije")
-                        .HasForeignKey("KategorijaPutnikaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("ZeleznicaAPI.Models.Rezervacija", "Rezervacija")
-                        .WithMany("StavkeRezervacije")
-                        .HasForeignKey("RezervacijaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("KategorijaPutnika");
 
                     b.Navigation("Rezervacija");
                 });
@@ -994,25 +702,6 @@ namespace IIS_Backend.Migrations
                     b.Navigation("VrstaLinije");
                 });
 
-            modelBuilder.Entity("ZeleznicaAPI.Models.Mesto", b =>
-                {
-                    b.HasOne("ZeleznicaAPI.Models.TipMesta", "TipMesta")
-                        .WithMany("Mesta")
-                        .HasForeignKey("TipMestaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("ZeleznicaAPI.Models.Vozilo", "Vozilo")
-                        .WithMany("Mesta")
-                        .HasForeignKey("VoziloId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("TipMesta");
-
-                    b.Navigation("Vozilo");
-                });
-
             modelBuilder.Entity("ZeleznicaAPI.Models.Polazak", b =>
                 {
                     b.HasOne("ZeleznicaAPI.Models.Linija", "Linija")
@@ -1021,14 +710,7 @@ namespace IIS_Backend.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("ZeleznicaAPI.Models.Vozilo", "Vozilo")
-                        .WithMany("Polasci")
-                        .HasForeignKey("VoziloId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.Navigation("Linija");
-
-                    b.Navigation("Vozilo");
                 });
 
             modelBuilder.Entity("ZeleznicaAPI.Models.PromocijaVaziZaLiniju", b =>
@@ -1058,34 +740,11 @@ namespace IIS_Backend.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("IIS_Backend.Models.Putnik", null)
-                        .WithMany("Rezervacije")
-                        .HasForeignKey("PutnikId");
-
                     b.HasOne("IIS_Backend.Models.Valuta", null)
                         .WithMany("Rezervacije")
                         .HasForeignKey("ValutaId");
 
                     b.Navigation("Polazak");
-                });
-
-            modelBuilder.Entity("ZeleznicaAPI.Models.RezervisanaMesta", b =>
-                {
-                    b.HasOne("ZeleznicaAPI.Models.Mesto", "Mesto")
-                        .WithMany("Rezervacije")
-                        .HasForeignKey("MestoId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("ZeleznicaAPI.Models.Rezervacija", "Rezervacija")
-                        .WithMany("RezervisanaMesta")
-                        .HasForeignKey("RezervacijaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Mesto");
-
-                    b.Navigation("Rezervacija");
                 });
 
             modelBuilder.Entity("ZeleznicaAPI.Models.Stajaliste", b =>
@@ -1117,15 +776,6 @@ namespace IIS_Backend.Migrations
                     b.Navigation("Cenovnici");
 
                     b.Navigation("PretplatneKarte");
-
-                    b.Navigation("StavkeRezervacije");
-                });
-
-            modelBuilder.Entity("IIS_Backend.Models.Putnik", b =>
-                {
-                    b.Navigation("PretplatneKarte");
-
-                    b.Navigation("Rezervacije");
                 });
 
             modelBuilder.Entity("IIS_Backend.Models.TipPretplate", b =>
@@ -1155,11 +805,6 @@ namespace IIS_Backend.Migrations
                     b.Navigation("Stajalista");
                 });
 
-            modelBuilder.Entity("ZeleznicaAPI.Models.Mesto", b =>
-                {
-                    b.Navigation("Rezervacije");
-                });
-
             modelBuilder.Entity("ZeleznicaAPI.Models.Polazak", b =>
                 {
                     b.Navigation("Rezervacije");
@@ -1172,13 +817,7 @@ namespace IIS_Backend.Migrations
 
             modelBuilder.Entity("ZeleznicaAPI.Models.Rezervacija", b =>
                 {
-                    b.Navigation("Karta");
-
                     b.Navigation("PromoKod");
-
-                    b.Navigation("RezervisanaMesta");
-
-                    b.Navigation("StavkeRezervacije");
                 });
 
             modelBuilder.Entity("ZeleznicaAPI.Models.Stanica", b =>
@@ -1188,18 +827,6 @@ namespace IIS_Backend.Migrations
                     b.Navigation("PolazneLinije");
 
                     b.Navigation("Stajalista");
-                });
-
-            modelBuilder.Entity("ZeleznicaAPI.Models.TipMesta", b =>
-                {
-                    b.Navigation("Mesta");
-                });
-
-            modelBuilder.Entity("ZeleznicaAPI.Models.Vozilo", b =>
-                {
-                    b.Navigation("Mesta");
-
-                    b.Navigation("Polasci");
                 });
 
             modelBuilder.Entity("ZeleznicaAPI.Models.VrstaLinije", b =>

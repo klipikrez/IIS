@@ -1,9 +1,11 @@
 using IIS_Backend.Models;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ZeleznicaAPI.Models;
 
 public class Rezervacija
 {
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
     public string KodRezervacije { get; set; } = string.Empty;
     public DateTime DatumKreiranja { get; set; }
@@ -19,14 +21,11 @@ public class Rezervacija
 
     public int PolazakId { get; set; }
     public Polazak Polazak { get; set; } = null!;
-
-    public Karta? Karta { get; set; }
-
+    public int CenovnikId { get; set; }
     public PromoKod? PromoKod { get; set; }
+    public int? PromoKodId { get; set; }
 
-
-    public ICollection<RezervisanaMesta> RezervisanaMesta { get; set; } = new List<RezervisanaMesta>();
-    public ICollection<StavkaRezervacije> StavkeRezervacije { get; set; } = new List<StavkaRezervacije>();
+    public string RezervisanaMesta { get; set; }
 
 
 }

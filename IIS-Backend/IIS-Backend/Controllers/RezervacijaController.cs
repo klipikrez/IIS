@@ -28,38 +28,24 @@ public class RezervacijaController : ControllerBase
 
             var polazak = await _context.Polasci
                 .Include(p => p.Linija).ThenInclude(l => l.VrstaLinije)
-                .Include(p => p.Vozilo)
                 .FirstOrDefaultAsync(p => p.Id == dto.PolazakId);
 
             if (polazak is null) return NotFound("Polazak nije pronađen.");
             if (polazak.Status != "Aktivan" || polazak.Linija.Status != "Aktivan" ||
-                polazak.Linija.VrstaLinije.Naziv != "Regionalna" ||
+                polazak.Linija.VrstaLinije.Naziv == "Međunarodna" ||
                 polazak.Linija.VrstaLinije.Status != "Aktivan")
                 return BadRequest("Moguće je rezervisati samo aktivan polazak aktivne regionalne linije.");
             if (polazak.VremePolaska <= DateTime.Now)
                 return BadRequest("Polazak je već krenuo.");
-            if (polazak.VoziloId is null || polazak.Vozilo is null)
-                return BadRequest("Za ovaj polazak nije dodeljeno vozilo sa evidencijom sedišta.");
+
             if (ids.Count == 0) return BadRequest("Izaberite najmanje jedno mesto.");
 
-            var seats = await _context.Mesta
-                .Where(m => ids.Contains(m.Id) && m.VoziloId == polazak.VoziloId)
-                .ToListAsync();
-            if (seats.Count != ids.Count)
-                return BadRequest("Jedno ili više izabranih mesta ne pripada vozilu na ovom polasku.");
-            if (seats.Any(s => s.Zauzeto || s.Kapacitet < 1))
-                return Conflict("Jedno ili više izabranih mesta nije raspoloživo.");
 
             var now = DateTime.Now;
-            var unavailableIds = await _context.RezervisanaMesta
-                .Where(r => r.Mesto.VoziloId == polazak.VoziloId &&
-                            r.Rezervacija.PolazakId == dto.PolazakId &&
-                            (r.Rezervacija.Status == "U obradi" || r.Rezervacija.Status == "Aktivna") &&
-                            r.Rezervacija.RokVazenja > now)
-                .Select(r => r.MestoId).ToListAsync();
+            //var unavailableIds = polazak.zauzetaMesta.Select(id => int.Parse(id)).ToList();
 
-            if (ids.Intersect(unavailableIds).Any())
-                return Conflict("Jedno ili više izabranih mesta je već privremeno rezervisano.");
+            //if (ids.Intersect(unavailableIds).Any())
+            //    return Conflict("Jedno ili više izabranih mesta je već privremeno rezervisano.");
 
             await using var tx = await _context.Database.BeginTransactionAsync();
             var reservation = new Rezervacija
@@ -73,15 +59,13 @@ public class RezervacijaController : ControllerBase
                 Email = dto.Email.Trim().ToLowerInvariant(),
                 BrojPutnika = ids.Count,
                 PolazakId = dto.PolazakId,
-                RezervisanaMesta = ids.Select(id => new RezervisanaMesta { MestoId = id, Kolicina = 1 }).ToList()
+                RezervisanaMesta = dto.MestoIds.ToString()//ids.Select(id => new RezervisanaMesta { MestoId = id, Kolicina = 1 }).ToList()
             };
             _context.Rezervacije.Add(reservation);
             await _context.SaveChangesAsync();
             await tx.CommitAsync();
 
-            return CreatedAtAction(nameof(GetById),
-                new { id = reservation.Id },
-                ToResponse(reservation, seats, polazak));
+            return Ok();
 
         }
         catch (Exception)
@@ -91,15 +75,14 @@ public class RezervacijaController : ControllerBase
     }
 
     // Read: pristup preko id
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(int id)
+    [HttpGet("{email}")]
+    public async Task<IActionResult> GetByEmail(string email)
     {
         try
         {
             var r = await _context.Rezervacije
                 .Include(x => x.Polazak).ThenInclude(p => p.Linija)
-                .Include(x => x.RezervisanaMesta).ThenInclude(x => x.Mesto)
-                .FirstOrDefaultAsync(x => x.Id == id);
+                .FirstOrDefaultAsync(x => x.Email == email);
             if (r is null) return NotFound("Rezervacija nije pronađena.");
             if (r.Status == "U obradi" && r.RokVazenja <= DateTime.Now)
             {
@@ -122,7 +105,7 @@ public class RezervacijaController : ControllerBase
                 VremePolaska = r.Polazak.VremePolaska,
                 VremeDolaska = r.Polazak.VremeDolaska,
                 NazivLinije = r.Polazak.Linija.Naziv,
-                Mesta = r.RezervisanaMesta.Select(m => new { m.MestoId, m.Mesto.Oznaka })
+                Mesta = r.RezervisanaMesta
             });
 
         }
@@ -139,7 +122,6 @@ public class RezervacijaController : ControllerBase
         try
         {
             var r = await _context.Rezervacije.Include(x => x.RezervisanaMesta)
-                .ThenInclude(x => x.Mesto)
                 .Include(x => x.Polazak)
                 .FirstOrDefaultAsync(x => x.Id == id);
             if (r is null) return NotFound("Rezervacija nije pronađena.");
@@ -150,23 +132,11 @@ public class RezervacijaController : ControllerBase
             if (ids.Count == 0 || ids.Count != dto.MestoIds.Count)
                 return BadRequest("Izaberite jedinstvena mesta.");
 
-            var voziloId = r.Polazak.VoziloId;
-            if (voziloId is null) return BadRequest("Polasku nije dodeljeno vozilo.");
-            var seats = await _context.Mesta.Where(m => ids.Contains(m.Id) && m.VoziloId == voziloId).ToListAsync();
-            if (seats.Count != ids.Count) return BadRequest("Izabrana mesta ne pripadaju vozilu polaska.");
 
-            var otherHeld = await _context.RezervisanaMesta
-                .Where(m => m.RezervacijaId != r.Id && ids.Contains(m.MestoId) &&
-                            m.Rezervacija.PolazakId == r.PolazakId &&
-                            (m.Rezervacija.Status == "U obradi" || m.Rezervacija.Status == "Aktivna") &&
-                            m.Rezervacija.RokVazenja > DateTime.Now)
-                .Select(m => m.MestoId).ToListAsync();
-            if (ids.Intersect(otherHeld).Any() || seats.Any(s => s.Zauzeto))
-                return Conflict("Jedno ili više izabranih mesta nije raspoloživo.");
 
-            _context.RezervisanaMesta.RemoveRange(r.RezervisanaMesta);
-            r.RezervisanaMesta = ids.Select(id => new RezervisanaMesta
-            { RezervacijaId = r.Id, MestoId = id, Kolicina = 1 }).ToList();
+            //_context.RezervisanaMesta.RemoveRange(r.RezervisanaMesta);
+            //r.RezervisanaMesta = ids.Select(id => new RezervisanaMesta
+            //{ RezervacijaId = r.Id, MestoId = id, Kolicina = 1 }).ToList();
             r.BrojPutnika = ids.Count;
             r.ImePutnika = dto.ImePutnika.Trim();
             r.PrezimePutnika = dto.PrezimePutnika.Trim();
@@ -203,7 +173,7 @@ public class RezervacijaController : ControllerBase
         }
     }
 
-    private static object ToResponse(Rezervacija r, List<Mesto> seats, Polazak p) => new
+    private static object ToResponse(Rezervacija r, List<int> seats, Polazak p) => new
     {
         r.Id,
         r.KodRezervacije,
@@ -217,6 +187,6 @@ public class RezervacijaController : ControllerBase
         r.PolazakId,
         VremePolaska = p.VremePolaska,
         VremeDolaska = p.VremeDolaska,
-        Mesta = seats.Select(s => new { s.Id, s.Oznaka })
+        Mesta = seats
     };
 }

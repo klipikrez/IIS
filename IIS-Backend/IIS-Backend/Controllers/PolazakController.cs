@@ -28,7 +28,7 @@ public class PolazakController : ControllerBase
                 .Include(p => p.Linija)
                 .Where(p => p.Status == "Aktivan" &&
                             p.Linija.Status == "Aktivan" &&
-                            p.Linija.VrstaLinije.Naziv == "Regionalna" &&
+                            p.Linija.VrstaLinije.Naziv != "Međunarodna" &&
                             p.Linija.VrstaLinije.Status == "Aktivan");
 
             if (polaznaStanicaId.HasValue)

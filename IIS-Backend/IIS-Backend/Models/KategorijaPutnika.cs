@@ -1,7 +1,10 @@
-﻿namespace IIS_Backend.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace IIS_Backend.Models
 {
     public class KategorijaPutnika
     {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
 
         public string Naziv { get; set; } = string.Empty;
@@ -14,6 +17,5 @@
 
         public ICollection<Cenovnik> Cenovnici { get; set; } = new List<Cenovnik>();
         public ICollection<PretplatnaKarta> PretplatneKarte { get; set; } = new List<PretplatnaKarta>();
-        public ICollection<StavkaRezervacije> StavkeRezervacije { get; set; } = new List<StavkaRezervacije>();
     }
 }

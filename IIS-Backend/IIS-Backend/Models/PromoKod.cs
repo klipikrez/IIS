@@ -5,11 +5,10 @@ namespace IIS_Backend.Models
 {
     public class PromoKod
     {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
 
         public string Kod { get; set; } = null!;
-
-        public int RezervacijaId { get; set; }
 
         public decimal ProcenatPopusta { get; set; }
 
@@ -20,5 +19,6 @@ namespace IIS_Backend.Models
         public string Status { get; set; } = null!;
 
         public Rezervacija Rezervacija { get; set; } = null!;
+        public int RezervacijaId { get; set; }
     }
 }

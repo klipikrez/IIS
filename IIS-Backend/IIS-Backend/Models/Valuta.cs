@@ -1,9 +1,11 @@
-﻿using ZeleznicaAPI.Models;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using ZeleznicaAPI.Models;
 
 namespace IIS_Backend.Models
 {
     public class Valuta
     {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
 
         public string Naziv { get; set; } = string.Empty;
