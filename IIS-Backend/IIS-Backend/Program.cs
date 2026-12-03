@@ -1,5 +1,8 @@
+using IIS_API.Caching;
+using IIS_Backend.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using StackExchange.Redis;
 
 
 
@@ -23,6 +26,13 @@ namespace IIS_Backend
             builder.Services.AddOpenApi();
             builder.Services.AddEndpointsApiExplorer();
             //builder.Services.AddSwaggerGen();
+
+            //add redis caching
+            builder.Services.AddSingleton<IConnectionMultiplexer>(
+                ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("RedisConnection")!)
+            );
+            builder.Services.AddTransient<ICacheService, RedisCacheService>();
+            builder.Services.AddHttpClient<IExchangeRateService, ExchangeRateService>();
 
             builder.Services.AddCors(options =>
             {

@@ -20,6 +20,7 @@ import type {
 import { Sidebar, type AppSection } from './components/layout/Sidebar';
 import { PageHeader } from './components/layout/PageHeader';
 import { FeedbackAlert } from './components/ui/FeedbackAlert';
+import { ExchangeRateWidget } from './components/ui/ExchangeRateWidget';
 import { EntityModal } from './components/forms/EntityModal';
 import type {
   DepartureFormData,
@@ -507,6 +508,7 @@ export default function App({ initialSection = 'home' }: AppProps) {
           onClose={closeEntityModal}
         />
       )}
+      <ExchangeRateWidget />
     </div>
   );
 }
