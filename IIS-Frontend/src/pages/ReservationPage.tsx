@@ -17,7 +17,7 @@ interface ReservationPageProps {
 const formatDateTime = (value: string) => new Date(value).toLocaleString('sr-RS', { dateStyle: 'medium', timeStyle: 'short' });
 const formatTime = (value: string) => new Date(value).toLocaleTimeString('sr-RS', { hour: '2-digit', minute: '2-digit' });
 
-/** Kompletan korisnički tok pretrage polazaka i privremene rezervacije. */
+/** Kompletan korisnički tok pretrage polazaka i rezervacije. */
 export function ReservationPage({ stations, results, selectedDeparture, reservation, busy, onSearch, onSelectDeparture, onCreateReservation, onNewSearch }: ReservationPageProps) {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
@@ -140,7 +140,7 @@ export function ReservationPage({ stations, results, selectedDeparture, reservat
           <div className="confirm-icon"><CheckCircle2 size={30} /></div>
           <span className="eyebrow">REZERVACIJA JE KREIRANA</span>
           <h2>Vaše mesto vas čeka!</h2>
-          <p>Privremena rezervacija je uspešno kreirana. Važi 15 minuta.</p>
+          <p>Vaša rezervacija je uspešno kreirana.</p>
           <div className="confirm-details">
             <div><small>Putnik</small><b>{reservation.imePutnika} {reservation.prezimePutnika}</b></div>
             <div><small>Broj putnika</small><b>{reservation.mestoIds.length}</b></div>

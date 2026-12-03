@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { CalendarDays, Clock3, Mail, Search, Ticket, TrainFront, Users } from 'lucide-react';
-import type { MojaKartaDto } from '../model/RezervacijaDto';
+import { CalendarDays, Clock3, Mail, Pencil, Search, Ticket, TrainFront, Users, X } from 'lucide-react';
+import type { MojaKartaDto, UpdateRezervacijaDto } from '../model/RezervacijaDto';
 
 interface MyTicketsPageProps {
   tickets: MojaKartaDto[];
@@ -8,6 +8,7 @@ interface MyTicketsPageProps {
   loading: boolean;
   error: string;
   onSearch: (email: string) => void;
+  onUpdate: (id: number, data: UpdateRezervacijaDto) => Promise<void>;
 }
 
 const dateTime = (value: string) => new Date(value).toLocaleString('sr-RS', {
@@ -39,13 +40,66 @@ function seatsLabel(seats: string) {
   return 'Podaci o mestima nisu dostupni';
 }
 
+function canEdit(ticket: MojaKartaDto) {
+  return Date.parse(ticket.vremePolaska) > Date.now();
+}
+
 /** Prikazuje rezervacije i karte pronađene prema email adresi putnika. */
-export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch }: MyTicketsPageProps) {
+export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch, onUpdate }: MyTicketsPageProps) {
   const [email, setEmail] = useState(searchedEmail);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editForm, setEditForm] = useState({ imePutnika: '', prezimePutnika: '', email: '', mesta: '' });
+  const [editError, setEditError] = useState('');
+  const [saving, setSaving] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (email.trim()) onSearch(email.trim());
+  }
+
+  function startEditing(ticket: MojaKartaDto) {
+    setEditingId(ticket.id);
+    setEditError('');
+    setEditForm({
+      imePutnika: ticket.imePutnika,
+      prezimePutnika: ticket.prezimePutnika,
+      email: ticket.email,
+      mesta: /^\s*\d+(?:\s*[,;]\s*\d+)*\s*$/.test(ticket.mesta) ? ticket.mesta : '',
+    });
+  }
+
+  async function handleEditSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (editingId === null) return;
+
+    const rawSeats = editForm.mesta.trim();
+    if (!/^\d+(?:\s*[,;]\s*\d+)*$/.test(rawSeats)) {
+      setEditError('Unesite ID-jeve mesta razdvojene zarezom.');
+      return;
+    }
+
+    const mestoIds = rawSeats.split(/[,;]\s*/).map(Number);
+    if (mestoIds.some((id) => !Number.isSafeInteger(id) || id <= 0) || new Set(mestoIds).size !== mestoIds.length) {
+      setEditError('ID-jevi mesta moraju biti pozitivni i jedinstveni.');
+      return;
+    }
+
+    setSaving(true);
+    setEditError('');
+    try {
+      await onUpdate(editingId, {
+        imePutnika: editForm.imePutnika.trim(),
+        prezimePutnika: editForm.prezimePutnika.trim(),
+        email: editForm.email.trim(),
+        mestoIds,
+      });
+      setEmail(editForm.email.trim());
+      setEditingId(null);
+    } catch (updateError) {
+      setEditError(updateError instanceof Error ? updateError.message : 'Izmena rezervacije nije uspela.');
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -141,10 +195,36 @@ export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch
                   <strong>{ticket.ukupnaCena.toLocaleString('sr-RS')} RSD</strong>
                 </div>
               )}
-              {ticket.status === 'U obradi' && (
-                <p className="ticket-expiry">Rezervacija važi do {dateTime(ticket.rokVazenja)}</p>
+              {canEdit(ticket) && (
+                <button className="outline-btn ticket-edit-button" type="button" onClick={() => startEditing(ticket)}>
+                  <Pencil size={15} /> Izmeni rezervaciju
+                </button>
               )}
             </div>
+
+            {editingId === ticket.id && (
+              <form className="ticket-edit-form" onSubmit={(event) => void handleEditSubmit(event)}>
+                <div className="ticket-edit-heading">
+                  <div><span className="eyebrow">IZMENA REZERVACIJE</span><h3>Podaci putnika i mesta</h3></div>
+                  <button className="icon-btn" type="button" aria-label="Zatvori izmenu" onClick={() => { setEditingId(null); setEditError(''); }}>
+                    <X size={17} />
+                  </button>
+                </div>
+                <div className="ticket-edit-fields">
+                  <div className="field"><label htmlFor={`ticket-first-${ticket.id}`}>Ime putnika</label><input id={`ticket-first-${ticket.id}`} required minLength={2} maxLength={100} value={editForm.imePutnika} onChange={(event) => setEditForm({ ...editForm, imePutnika: event.target.value })} /></div>
+                  <div className="field"><label htmlFor={`ticket-last-${ticket.id}`}>Prezime putnika</label><input id={`ticket-last-${ticket.id}`} required minLength={2} maxLength={100} value={editForm.prezimePutnika} onChange={(event) => setEditForm({ ...editForm, prezimePutnika: event.target.value })} /></div>
+                  <div className="field"><label htmlFor={`ticket-email-${ticket.id}`}>Email adresa</label><input id={`ticket-email-${ticket.id}`} type="email" required maxLength={254} value={editForm.email} onChange={(event) => setEditForm({ ...editForm, email: event.target.value })} /></div>
+                  <div className="field"><label htmlFor={`ticket-seats-${ticket.id}`}>ID-jevi mesta</label><input id={`ticket-seats-${ticket.id}`} required value={editForm.mesta} onChange={(event) => setEditForm({ ...editForm, mesta: event.target.value })} placeholder="npr. 12, 13" /><small>Unesite ID-jeve mesta razdvojene zarezom.</small></div>
+                </div>
+                {editError && <p className="ticket-edit-error" role="alert">{editError}</p>}
+                <div className="ticket-edit-actions">
+                  <button className="outline-btn" type="button" onClick={() => { setEditingId(null); setEditError(''); }}>Odustani</button>
+                  <button className="button button-primary" type="submit" disabled={saving}>
+                    {saving ? 'Čuvanje…' : 'Sačuvaj izmene'}
+                  </button>
+                </div>
+              </form>
+            )}
           </article>
         ))}
       </div>

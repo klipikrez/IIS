@@ -9,7 +9,7 @@ public class Rezervacija
     public int Id { get; set; }
     public string KodRezervacije { get; set; } = string.Empty;
     public DateTime DatumKreiranja { get; set; }
-    public DateTime RokVazenja { get; set; }
+    // public DateTime RokVazenja { get; set; }
     public string Status { get; set; } = "U obradi";
     public string ImePutnika { get; set; } = string.Empty;
     public string PrezimePutnika { get; set; } = string.Empty;

@@ -6,12 +6,13 @@ export interface CreateRezervacijaDto {
   mestoIds: number[];
 }
 
+export type UpdateRezervacijaDto = Omit<CreateRezervacijaDto, 'polazakId'>;
+
 /** Podaci koje backend vraća za jednu rezervaciju pronađenu po email adresi. */
 export interface MojaKartaDto {
   id: number;
   kodRezervacije: string;
   datumKreiranja: string;
-  rokVazenja: string;
   status: 'Iskoriscena' | 'Aktivna' | 'Istekla' | 'Otkazana' | string;
   imePutnika: string;
   prezimePutnika: string;

@@ -35,7 +35,7 @@ import { DeparturesPage } from './pages/DeparturesPage';
 import { PromotionsPage } from './pages/PromotionsPage';
 import { ReservationPage } from './pages/ReservationPage';
 import { MyTicketsPage } from './pages/MyTicketsPage';
-import type { MojaKartaDto } from './model/RezervacijaDto';
+import type { MojaKartaDto, UpdateRezervacijaDto } from './model/RezervacijaDto';
 
 interface AppProps {
   initialSection?: AppSection;
@@ -325,7 +325,7 @@ export default function App({ initialSection = 'home' }: AppProps) {
     }
   }
 
-  /** Kreira privremenu rezervaciju za izabrani polazak i sedišta. */
+  /** Kreira rezervaciju za izabrani polazak i sedišta. */
   async function createReservation(data: CreateRezervacijaDto) {
     if (data.mestoIds.length === 0) {
       setError('Unesite najmanje jedan ID sedišta.');
@@ -363,6 +363,22 @@ export default function App({ initialSection = 'home' }: AppProps) {
     } finally {
       setTicketsLoading(false);
     }
+  }
+
+  /** Čuva izmenjene podatke i osvežava prikaz karte. */
+  async function updateMyTicket(id: number, data: UpdateRezervacijaDto) {
+    await rezervacijaService.update(id, data);
+    setMyTickets((current) => current.map((ticket) => ticket.id === id
+      ? {
+        ...ticket,
+        imePutnika: data.imePutnika,
+        prezimePutnika: data.prezimePutnika,
+        email: data.email,
+        brojPutnika: data.mestoIds.length,
+        mesta: data.mestoIds.join(', '),
+      }
+      : ticket));
+    setTicketsEmail(data.email);
   }
 
   function resetReservation() {
@@ -448,6 +464,7 @@ export default function App({ initialSection = 'home' }: AppProps) {
               loading={ticketsLoading}
               error={ticketsError}
               onSearch={(email) => void searchMyTickets(email)}
+              onUpdate={updateMyTicket}
             />
           )}
 

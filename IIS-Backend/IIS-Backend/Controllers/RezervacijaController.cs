@@ -12,7 +12,7 @@ namespace ZeleznicaAPI.Controllers;
 public class RezervacijaController : ControllerBase
 {
     private readonly Context _context;
-    private static readonly TimeSpan RokRezervacije = TimeSpan.FromMinutes(15);
+    //private static readonly TimeSpan RokRezervacije = TimeSpan.FromMinutes(15);
 
     public RezervacijaController(Context context) => _context = context;
 
@@ -52,14 +52,14 @@ public class RezervacijaController : ControllerBase
             {
                 KodRezervacije = Convert.ToHexString(RandomNumberGenerator.GetBytes(12)),
                 DatumKreiranja = now,
-                RokVazenja = now.Add(RokRezervacije),
+                //RokVazenja = now.Add(RokRezervacije),
                 Status = "U obradi",
                 ImePutnika = dto.ImePutnika.Trim(),
                 PrezimePutnika = dto.PrezimePutnika.Trim(),
                 Email = dto.Email.Trim().ToLowerInvariant(),
                 BrojPutnika = ids.Count,
                 PolazakId = dto.PolazakId,
-                RezervisanaMesta = dto.MestoIds.ToString()//ids.Select(id => new RezervisanaMesta { MestoId = id, Kolicina = 1 }).ToList()
+                RezervisanaMesta = string.Join(", ", ids)
             };
             _context.Rezervacije.Add(reservation);
             await _context.SaveChangesAsync();
@@ -84,17 +84,17 @@ public class RezervacijaController : ControllerBase
                 .Include(x => x.Polazak).ThenInclude(p => p.Linija)
                 .FirstOrDefaultAsync(x => x.Email == email);
             if (r is null) return NotFound("Rezervacija nije pronađena.");
-            if (r.Status == "U obradi" && r.RokVazenja <= DateTime.Now)
+            /*if (r.Status == "U obradi" && r.RokVazenja <= DateTime.Now)
             {
                 r.Status = "Istekla";
                 await _context.SaveChangesAsync();
-            }
+            }*/
             return Ok(new
             {
                 r.Id,
                 r.KodRezervacije,
                 r.DatumKreiranja,
-                r.RokVazenja,
+                //r.RokVazenja,
                 r.Status,
                 r.ImePutnika,
                 r.PrezimePutnika,
@@ -121,23 +121,18 @@ public class RezervacijaController : ControllerBase
     {
         try
         {
-            var r = await _context.Rezervacije.Include(x => x.RezervisanaMesta)
-                .Include(x => x.Polazak)
+            var r = await _context.Rezervacije
                 .FirstOrDefaultAsync(x => x.Id == id);
             if (r is null) return NotFound("Rezervacija nije pronađena.");
-            if (r.Status != "U obradi" || r.RokVazenja <= DateTime.Now)
-                return BadRequest("Rezervacija više nije u roku za izmenu.");
+            /*if (r.Status != "U obradi" || r.RokVazenja <= DateTime.Now)
+                return BadRequest("Rezervacija više nije u roku za izmenu.");*/
 
             var ids = dto.MestoIds.Distinct().ToList();
             if (ids.Count == 0 || ids.Count != dto.MestoIds.Count)
                 return BadRequest("Izaberite jedinstvena mesta.");
 
-
-
-            //_context.RezervisanaMesta.RemoveRange(r.RezervisanaMesta);
-            //r.RezervisanaMesta = ids.Select(id => new RezervisanaMesta
-            //{ RezervacijaId = r.Id, MestoId = id, Kolicina = 1 }).ToList();
             r.BrojPutnika = ids.Count;
+            r.RezervisanaMesta = string.Join(", ", ids);
             r.ImePutnika = dto.ImePutnika.Trim();
             r.PrezimePutnika = dto.PrezimePutnika.Trim();
             r.Email = dto.Email.Trim().ToLowerInvariant();
@@ -178,7 +173,7 @@ public class RezervacijaController : ControllerBase
         r.Id,
         r.KodRezervacije,
         r.DatumKreiranja,
-        r.RokVazenja,
+        //r.RokVazenja,
         r.Status,
         r.ImePutnika,
         r.PrezimePutnika,
