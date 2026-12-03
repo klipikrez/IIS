@@ -1,4 +1,5 @@
 using IIS_API.Caching;
+using IIS_API.HostedServices;
 using IIS_Backend.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -26,6 +27,9 @@ namespace IIS_Backend
             builder.Services.AddOpenApi();
             builder.Services.AddEndpointsApiExplorer();
             //builder.Services.AddSwaggerGen();
+
+            //background services
+            builder.Services.AddHostedService<RezervacijaQueueConsumer>();
 
             //add redis caching
             builder.Services.AddSingleton<IConnectionMultiplexer>(

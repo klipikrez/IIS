@@ -512,8 +512,6 @@ namespace IIS_Backend.Migrations
                     b.ToTable("Rezervacija", null, t =>
                         {
                             t.HasCheckConstraint("CK_Rezervacija_BrojPutnika", "[BrojPutnika] > 0");
-
-                            t.HasCheckConstraint("CK_Rezervacija_Rok", "[RokVazenja] >= [DatumKreiranja]");
                         });
                 });
 

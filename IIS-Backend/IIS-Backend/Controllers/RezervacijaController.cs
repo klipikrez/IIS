@@ -1,7 +1,8 @@
 using IIS_Backend;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Cryptography;
+using StackExchange.Redis;
+using System.Text.Json;
 using ZeleznicaAPI.DTOs;
 using ZeleznicaAPI.Models;
 
@@ -11,10 +12,16 @@ namespace ZeleznicaAPI.Controllers;
 [Route("api/[controller]")]
 public class RezervacijaController : ControllerBase
 {
+    public const string RezervacijaCreateQueueName = "rezervacija_create_queue";
+    public ISubscriber Subscriber { get; }
     private readonly Context _context;
     //private static readonly TimeSpan RokRezervacije = TimeSpan.FromMinutes(15);
 
-    public RezervacijaController(Context context) => _context = context;
+    public RezervacijaController(IConnectionMultiplexer redisConnectionMultiplexer, Context context)
+    {
+        Subscriber = redisConnectionMultiplexer.GetSubscriber();
+        _context = context;
+    }
 
     // Create: privremeno drži odabrana mesta 15 minuta.
     [HttpPost]
@@ -47,30 +54,27 @@ public class RezervacijaController : ControllerBase
             //if (ids.Intersect(unavailableIds).Any())
             //    return Conflict("Jedno ili više izabranih mesta je već privremeno rezervisano.");
 
-            await using var tx = await _context.Database.BeginTransactionAsync();
-            var reservation = new Rezervacija
+
+            var receivers = await Subscriber.PublishAsync(RedisChannel.Literal(RezervacijaCreateQueueName), JsonSerializer.Serialize(dto));
+
+
+            if (receivers > 0)
             {
-                KodRezervacije = Convert.ToHexString(RandomNumberGenerator.GetBytes(12)),
-                DatumKreiranja = now,
-                //RokVazenja = now.Add(RokRezervacije),
-                Status = "U obradi",
-                ImePutnika = dto.ImePutnika.Trim(),
-                PrezimePutnika = dto.PrezimePutnika.Trim(),
-                Email = dto.Email.Trim().ToLowerInvariant(),
-                BrojPutnika = ids.Count,
-                PolazakId = dto.PolazakId,
-                RezervisanaMesta = string.Join(", ", ids)
-            };
-            _context.Rezervacije.Add(reservation);
-            await _context.SaveChangesAsync();
-            await tx.CommitAsync();
+                Console.WriteLine("??????????Zahtev za prijavu (" + dto.Email + ") poslat na " + RezervacijaCreateQueueName + ", primilo ga je " + receivers + " pretplatnika");
+            }
+            else
+            {
+                Console.WriteLine("!!!!!!!!!!!!!Zahtev za prijavu (" + dto.Email + ") poslat na " + RezervacijaCreateQueueName + ", ali niko nije pretplacen - zahtev je izgubljen");
+            }
+
+
 
             return Ok();
 
         }
-        catch (Exception)
+        catch (Exception e)
         {
-            return StatusCode(500, "Došlo je do interne greške na serveru.");
+            return StatusCode(500, "Došlo je do interne greške na serveru. " + e.Message);
         }
     }
 

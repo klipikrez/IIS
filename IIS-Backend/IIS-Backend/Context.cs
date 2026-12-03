@@ -131,7 +131,6 @@ namespace IIS_Backend
                 e.ToTable("Rezervacija", t =>
                 {
                     t.HasCheckConstraint("CK_Rezervacija_BrojPutnika", "[BrojPutnika] > 0");
-                    t.HasCheckConstraint("CK_Rezervacija_Rok", "[RokVazenja] >= [DatumKreiranja]");
                 });
                 e.HasKey(x => x.Id);
                 e.Property(x => x.KodRezervacije).HasMaxLength(40).IsRequired();
