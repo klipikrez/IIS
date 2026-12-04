@@ -1,11 +1,24 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, CheckCircle2, Clock3, TrainFront, Users, X } from 'lucide-react';
-import type { PolazakDto, RezervacijaPotvrdaDto, StanicaDto, CreateRezervacijaDto } from '../model';
+import { ArrowRight, BadgePercent, CheckCircle2, Clock3, TrainFront, Users, X } from 'lucide-react';
+import type {
+  CreateRezervacijaDto,
+  OpcijaCenovnikaDto,
+  PolazakDto,
+  PopustRezervacijeDto,
+  PromocijaDto,
+  RezervacijaCenaDto,
+  RezervacijaPotvrdaDto,
+  StanicaDto,
+} from '../model';
+import { getAvailablePromotionsForDeparture } from '../utils/promocije';
 
 interface ReservationPageProps {
   stations: StanicaDto[];
+  promotions: PromocijaDto[];
   results: PolazakDto[];
   selectedDeparture: PolazakDto | null;
+  pricing: RezervacijaCenaDto | null;
+  pricingLoading: boolean;
   reservation: RezervacijaPotvrdaDto | null;
   busy: boolean;
   onSearch: (criteria: { from: string; to: string; date: string }) => void;
@@ -16,13 +29,31 @@ interface ReservationPageProps {
 
 const formatDateTime = (value: string) => new Date(value).toLocaleString('sr-RS', { dateStyle: 'medium', timeStyle: 'short' });
 const formatTime = (value: string) => new Date(value).toLocaleTimeString('sr-RS', { hour: '2-digit', minute: '2-digit' });
+const formatMoney = (value: number, currency: string) =>
+  `${value.toLocaleString('sr-RS', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
 
 /** Kompletan korisnički tok pretrage polazaka i rezervacije. */
-export function ReservationPage({ stations, results, selectedDeparture, reservation, busy, onSearch, onSelectDeparture, onCreateReservation, onNewSearch }: ReservationPageProps) {
+export function ReservationPage({ stations, promotions, results, selectedDeparture, pricing, pricingLoading, reservation, busy, onSearch, onSelectDeparture, onCreateReservation, onNewSearch }: ReservationPageProps) {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [travelDate, setTravelDate] = useState(new Date().toISOString().slice(0, 10));
   const [passenger, setPassenger] = useState({ firstName: '', lastName: '', email: '', seatIds: '' });
+  const [priceChoice, setPriceChoice] = useState<{ departureId: number; priceId: string } | null>(null);
+  const [promotionChoice, setPromotionChoice] = useState<{ departureId: number; promotionId: string } | null>(null);
+
+  const seatIds = passenger.seatIds
+    .split(/[ ,;]+/)
+    .map(Number)
+    .filter((id) => Number.isInteger(id) && id > 0);
+  const passengerCount = seatIds.length;
+  const selectedPriceId = priceChoice && priceChoice.departureId === selectedDeparture?.id ? priceChoice.priceId : '';
+  const selectedPromotionId = promotionChoice && promotionChoice.departureId === selectedDeparture?.id ? promotionChoice.promotionId : '';
+  const selectedPrice = pricing?.cenovnici.find((price) => price.cenovnikId === Number(selectedPriceId))
+    ?? pricing?.cenovnici[0];
+  const selectedPromotion = pricing?.popusti.find((promotion) => promotion.id === Number(selectedPromotionId));
+  const totalPrice = selectedPrice
+    ? selectedPrice.cena * passengerCount * (100 - (selectedPromotion?.procenatPopusta ?? 0)) / 100
+    : null;
 
   const handleSearch = (event: FormEvent) => {
     event.preventDefault();
@@ -33,10 +64,7 @@ export function ReservationPage({ stations, results, selectedDeparture, reservat
     event.preventDefault();
     if (!selectedDeparture) return;
 
-    const seatIds = passenger.seatIds
-      .split(/[ ,;]+/)
-      .map(Number)
-      .filter((id) => Number.isInteger(id) && id > 0);
+    if (!selectedPrice) return;
 
     onCreateReservation({
       polazakId: selectedDeparture.id,
@@ -44,11 +72,15 @@ export function ReservationPage({ stations, results, selectedDeparture, reservat
       prezimePutnika: passenger.lastName,
       email: passenger.email,
       mestoIds: seatIds,
+      cenovnikId: selectedPrice.cenovnikId,
+      promocijaId: selectedPromotion?.id ?? null,
     });
   };
 
   const clearAndRestart = () => {
     setPassenger({ firstName: '', lastName: '', email: '', seatIds: '' });
+    setPriceChoice(null);
+    setPromotionChoice(null);
     onNewSearch();
   };
 
@@ -95,17 +127,32 @@ export function ReservationPage({ stations, results, selectedDeparture, reservat
           <div className="departure-list">
             {results.map((departure) => {
               const isSelected = selectedDeparture?.id === departure.id;
+              const bestPromotion = getAvailablePromotionsForDeparture(departure, promotions)[0];
+              const discountedDeparturePrice = departure.cena != null && bestPromotion
+                ? Number((departure.cena * (100 - bestPromotion.procenatPopusta) / 100).toFixed(2))
+                : departure.cena;
               const duration = Math.max(1, Math.round((new Date(departure.vremeDolaska).getTime() - new Date(departure.vremePolaska).getTime()) / 60000));
               const origin = stations.find((station) => station.id === departure.polaznaStanicaId)?.naziv ?? `Stanica #${departure.polaznaStanicaId ?? '?'}`;
               const destination = stations.find((station) => station.id === departure.dolaznaStanicaId)?.naziv ?? `Stanica #${departure.dolaznaStanicaId ?? '?'}`;
 
               return (
-                <article className={`departure-card ${isSelected ? 'chosen' : ''}`} key={departure.id}>
+                <article className={`departure-card ${isSelected ? 'chosen' : ''} ${bestPromotion ? 'departure-card--discount' : ''}`} key={departure.id}>
                   <div className="departure-time"><b>{formatTime(departure.vremePolaska)}</b><small>{new Date(departure.vremePolaska).toLocaleDateString('sr-RS')}</small></div>
                   <div className="journey-line"><span /><div className="journey-rail" /><span /></div>
                   <div className="departure-dest"><b>{origin} <ArrowRight size={14} /> {destination}</b><small>{departure.nazivLinije ?? `Linija #${departure.linijaId}`} · Dolazak {formatTime(departure.vremeDolaska)}</small></div>
                   <div className="departure-duration"><Clock3 size={15} />{duration} min</div>
-                  <button className={isSelected ? 'selected-btn' : 'outline-btn'} onClick={() => onSelectDeparture(departure)}>
+                  <div className="departure-price">
+                    {departure.cena == null
+                      ? <small>{bestPromotion ? 'Dostupan popust' : 'Cena nije dostupna'}</small>
+                      : <>
+                        <small>CENA PO OSOBI</small>
+                        {bestPromotion
+                          ? <><s>{formatMoney(departure.cena, 'RSD')}</s><b>{formatMoney(discountedDeparturePrice ?? departure.cena, 'RSD')}</b></>
+                          : <b>{formatMoney(departure.cena, 'RSD')}</b>}
+                      </>}
+                    {bestPromotion && <span className="discount-indicator"><BadgePercent size={14} /> Popust {bestPromotion.procenatPopusta}%</span>}
+                  </div>
+                  <button type="button" className={isSelected ? 'selected-btn' : 'outline-btn'} onClick={() => onSelectDeparture(departure)}>
                     {isSelected ? 'Izabrano' : 'Izaberi polazak'}
                   </button>
                 </article>
@@ -122,14 +169,46 @@ export function ReservationPage({ stations, results, selectedDeparture, reservat
             <button className="icon-btn" type="button" onClick={() => onSelectDeparture(null)}><X size={17} /></button>
           </div>
           <div className="selected-trip"><TrainFront size={21} /><div><b>{selectedDeparture.nazivLinije ?? `Linija #${selectedDeparture.linijaId}`}</b><small>{formatDateTime(selectedDeparture.vremePolaska)} → {formatDateTime(selectedDeparture.vremeDolaska)}</small></div></div>
+          {pricingLoading && <div className="pricing-message">Učitavanje cena i dostupnih popusta…</div>}
+          {!pricingLoading && pricing && pricing.cenovnici.length === 0 && (
+            <div className="pricing-message pricing-message--empty">Za ovaj polazak trenutno nema važećeg cenovnika. Rezervacija nije dostupna.</div>
+          )}
           <form onSubmit={handleReservation} className="booking-form">
             <div className="field"><label>Ime putnika</label><input required value={passenger.firstName} onChange={(event) => setPassenger({ ...passenger, firstName: event.target.value })} placeholder="Unesite ime" /></div>
             <div className="field"><label>Prezime putnika</label><input required value={passenger.lastName} onChange={(event) => setPassenger({ ...passenger, lastName: event.target.value })} placeholder="Unesite prezime" /></div>
             <div className="field"><label>Email adresa</label><input required type="email" value={passenger.email} onChange={(event) => setPassenger({ ...passenger, email: event.target.value })} placeholder="ime@email.com" /></div>
             <div className="field"><label>ID sedišta iz evidencije</label><input required value={passenger.seatIds} onChange={(event) => setPassenger({ ...passenger, seatIds: event.target.value })} placeholder="npr. 12, 13" /><small>Unesite ID-jeve sedišta razdvojene zarezom. Backend proverava raspoloživost.</small></div>
+            <div className="field">
+              <label htmlFor="reservation-price">Kategorija putnika i cena po osobi</label>
+              <select id="reservation-price" required value={selectedPrice?.cenovnikId ?? ''} onChange={(event) => selectedDeparture && setPriceChoice({ departureId: selectedDeparture.id, priceId: event.target.value })} disabled={pricingLoading || !pricing?.cenovnici.length}>
+                {!pricing?.cenovnici.length && <option value="">Nema važećih cena</option>}
+                {pricing?.cenovnici.map((price: OpcijaCenovnikaDto) => (
+                  <option key={price.cenovnikId} value={price.cenovnikId}>
+                    {price.kategorijaPutnika} — {formatMoney(price.cena, price.valutaOznaka)}
+                  </option>
+                ))}
+              </select>
+              <small>Izabrana kategorija i cena važe za sve unete putnike.</small>
+            </div>
+            <div className="field">
+              <label htmlFor="reservation-promotion">Dostupan popust</label>
+              <select id="reservation-promotion" value={selectedPromotion?.id ?? ''} onChange={(event) => selectedDeparture && setPromotionChoice({ departureId: selectedDeparture.id, promotionId: event.target.value })} disabled={pricingLoading || !pricing?.popusti.length}>
+                <option value="">Bez popusta</option>
+                {pricing?.popusti.map((promotion: PopustRezervacijeDto) => (
+                  <option key={promotion.id} value={promotion.id}>
+                    {promotion.naziv} — {promotion.procenatPopusta}% popusta
+                  </option>
+                ))}
+              </select>
+              {selectedPromotion?.opis && <small>{selectedPromotion.opis}</small>}
+            </div>
             <div className="booking-footer">
-              <span><Users size={16} /> Broj putnika: <b>{passenger.seatIds.split(/[ ,;]+/).filter((id) => /^\d+$/.test(id) && Number(id) > 0).length}</b></span>
-              <button className="primary-btn" disabled={busy}>{busy ? 'Rezervacija…' : 'Potvrdi rezervaciju'} <ArrowRight size={16} /></button>
+              <span><Users size={16} /> Broj putnika: <b>{passengerCount}</b></span>
+              {selectedPromotion && selectedPrice && totalPrice !== null && (
+                <span className="booking-savings">Ušteda: {formatMoney(selectedPrice.cena * passengerCount - totalPrice, selectedPrice.valutaOznaka)}</span>
+              )}
+              <span className="booking-total">{totalPrice === null ? 'Ukupno: —' : `Ukupno: ${formatMoney(totalPrice, selectedPrice?.valutaOznaka ?? '')}`}</span>
+              <button className="primary-btn" disabled={busy || pricingLoading || !selectedPrice}>{busy ? 'Rezervacija…' : 'Potvrdi rezervaciju'} <ArrowRight size={16} /></button>
             </div>
           </form>
         </section>
@@ -145,6 +224,8 @@ export function ReservationPage({ stations, results, selectedDeparture, reservat
             <div><small>Putnik</small><b>{reservation.imePutnika} {reservation.prezimePutnika}</b></div>
             <div><small>Broj putnika</small><b>{reservation.mestoIds.length}</b></div>
             <div><small>ID-jevi mesta</small><b>{reservation.mestoIds.join(', ')}</b></div>
+            <div><small>Ukupna cena</small><b>{formatMoney(reservation.ukupnaCena, reservation.valutaOznaka)}</b></div>
+            {reservation.nazivPromocije && <div><small>Iskorišćen popust ({reservation.procenatPopusta}%)</small><b>{reservation.nazivPromocije}</b></div>}
           </div>
           <button className="outline-btn" onClick={clearAndRestart}>Nova pretraga</button>
         </section>

@@ -305,6 +305,9 @@ namespace IIS_Backend.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<float>("Cena")
+                        .HasColumnType("real");
+
                     b.Property<int>("DolaznaStanicaId")
                         .HasColumnType("int");
 
@@ -448,6 +451,10 @@ namespace IIS_Backend.Migrations
                     b.Property<int>("BrojPutnika")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("CenaPoOsobi")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
                     b.Property<int>("CenovnikId")
                         .HasColumnType("int");
 
@@ -477,7 +484,16 @@ namespace IIS_Backend.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<decimal>("ProcenatPopusta")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)")
+                        .HasDefaultValue(0m);
+
                     b.Property<int?>("PromoKodId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PromocijaId")
                         .HasColumnType("int");
 
                     b.Property<string>("RezervisanaMesta")
@@ -503,6 +519,8 @@ namespace IIS_Backend.Migrations
                         .IsUnique();
 
                     b.HasIndex("PolazakId");
+
+                    b.HasIndex("PromocijaId");
 
                     b.HasIndex("ValutaId");
 
@@ -735,11 +753,18 @@ namespace IIS_Backend.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("ZeleznicaAPI.Models.Promocija", "Promocija")
+                        .WithMany()
+                        .HasForeignKey("PromocijaId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("IIS_Backend.Models.Valuta", null)
                         .WithMany("Rezervacije")
                         .HasForeignKey("ValutaId");
 
                     b.Navigation("Polazak");
+
+                    b.Navigation("Promocija");
                 });
 
             modelBuilder.Entity("ZeleznicaAPI.Models.Stajaliste", b =>

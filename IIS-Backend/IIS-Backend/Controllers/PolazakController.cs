@@ -53,7 +53,8 @@ public class PolazakController : ControllerBase
                     p.LinijaId,
                     NazivLinije = p.Linija.Naziv,
                     p.Linija.PolaznaStanicaId,
-                    p.Linija.DolaznaStanicaId
+                    p.Linija.DolaznaStanicaId,
+                    p.Linija.Cena
                 }).ToListAsync();
             return Ok(data);
 
@@ -78,7 +79,8 @@ public class PolazakController : ControllerBase
                     p.VremePolaska,
                     p.VremeDolaska,
                     p.LinijaId,
-                    NazivLinije = p.Linija.Naziv
+                    NazivLinije = p.Linija.Naziv,
+                    p.Linija.Cena
                 }).ToListAsync();
             return Ok(data);
 
@@ -103,7 +105,8 @@ public class PolazakController : ControllerBase
                 p.VremePolaska,
                 p.VremeDolaska,
                 p.LinijaId,
-                NazivLinije = p.Linija.Naziv
+                NazivLinije = p.Linija.Naziv,
+                p.Linija.Cena
             });
 
         }

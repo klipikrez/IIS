@@ -56,7 +56,12 @@ namespace IIS_API.HostedServices
                             PrezimePutnika = prijava.PrezimePutnika.Trim(),
                             Email = prijava.Email.Trim().ToLowerInvariant(),
                             BrojPutnika = ids.Count,
+                            UkupnaCena = prijava.UkupnaCena,
+                            CenaPoOsobi = prijava.CenaPoOsobi,
+                            ProcenatPopusta = prijava.ProcenatPopusta,
                             PolazakId = prijava.PolazakId,
+                            CenovnikId = prijava.CenovnikId,
+                            PromocijaId = prijava.PromocijaId,
                             RezervisanaMesta = string.Join(", ", ids)
                         };
                         context.Rezervacije.Add(reservation);

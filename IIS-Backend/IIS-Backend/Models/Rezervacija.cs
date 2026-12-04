@@ -16,14 +16,17 @@ public class Rezervacija
     public string Email { get; set; } = string.Empty;
     public int BrojPutnika { get; set; }
 
-    // Nullable dok se ne poveže cenovnik člana 2.
     public decimal? UkupnaCena { get; set; }
+    public decimal? CenaPoOsobi { get; set; }
+    public decimal ProcenatPopusta { get; set; }
 
     public int PolazakId { get; set; }
     public Polazak Polazak { get; set; } = null!;
     public int CenovnikId { get; set; }
     public PromoKod? PromoKod { get; set; }
     public int? PromoKodId { get; set; }
+    public Promocija? Promocija { get; set; }
+    public int? PromocijaId { get; set; }
 
     public string RezervisanaMesta { get; set; }
 

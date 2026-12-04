@@ -10,6 +10,7 @@ public class Linija
     public string Naziv { get; set; } = string.Empty;
     public string? Opis { get; set; }
     public int? RokIzmene { get; set; }
+    public float Cena { get; set; }
 
     public Stanica PolaznaStanica { get; set; } = null!;
     public int PolaznaStanicaId { get; set; }

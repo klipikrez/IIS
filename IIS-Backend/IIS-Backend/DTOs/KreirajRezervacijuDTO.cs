@@ -18,4 +18,19 @@ public class KreirajRezervacijuDTO
 
     [MinLength(1)]
     public List<int> MestoIds { get; set; } = new();
+
+    [Range(1, int.MaxValue)]
+    public int CenovnikId { get; set; }
+
+    public int? PromocijaId { get; set; }
+
+    public decimal UkupnaCena { get; set; }
+
+    public decimal CenaPoOsobi { get; set; }
+
+    public decimal ProcenatPopusta { get; set; }
+
+    public string ValutaOznaka { get; set; } = string.Empty;
+
+    public string? NazivPromocije { get; set; }
 }

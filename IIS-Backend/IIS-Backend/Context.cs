@@ -141,8 +141,12 @@ namespace IIS_Backend
                 e.Property(x => x.Email).HasMaxLength(254).IsRequired();
                 e.Property(x => x.Status).HasMaxLength(20).IsRequired();
                 e.Property(x => x.UkupnaCena).HasPrecision(12, 2);
+                e.Property(x => x.CenaPoOsobi).HasPrecision(12, 2);
+                e.Property(x => x.ProcenatPopusta).HasPrecision(5, 2).HasDefaultValue(0);
                 e.HasOne(x => x.Polazak).WithMany(x => x.Rezervacije)
                     .HasForeignKey(x => x.PolazakId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x => x.Promocija).WithMany()
+                    .HasForeignKey(x => x.PromocijaId).OnDelete(DeleteBehavior.Restrict);
 
             });
 

@@ -23,6 +23,64 @@ public class RezervacijaController : ControllerBase
         _context = context;
     }
 
+    [HttpGet("{id:int}/cene")]
+    public async Task<IActionResult> GetCena(int id)
+    {
+        try
+        {
+            var polazak = await _context.Polasci.AsNoTracking()
+                .Include(p => p.Linija).ThenInclude(l => l.VrstaLinije)
+                .FirstOrDefaultAsync(p => p.Id == id);
+            if (polazak is null) return NotFound("Polazak nije pronađen.");
+            if (polazak.Status != "Aktivan" || polazak.Linija.Status != "Aktivan" ||
+                polazak.Linija.VrstaLinije.Naziv == "Međunarodna" ||
+                polazak.Linija.VrstaLinije.Status != "Aktivan")
+                return BadRequest("Moguće je rezervisati samo aktivan polazak aktivne regionalne linije.");
+
+            var datumPutovanja = polazak.VremePolaska.Date;
+            var cenovnici = await _context.Cenovnici.AsNoTracking()
+                .Where(c => c.LinijaId == polazak.LinijaId &&
+                            c.Status == "Aktivan" &&
+                            c.TipPretplateId == null &&
+                            c.DatumVazenjaOd <= datumPutovanja &&
+                            (c.DatumVazenjaDo == null || c.DatumVazenjaDo >= datumPutovanja) &&
+                            c.KategorijaPutnika.Status == "Aktivan" &&
+                            c.Valuta.Status == "Aktivan")
+                .OrderBy(c => c.KategorijaPutnika.Naziv)
+                .ThenBy(c => c.Valuta.Oznaka)
+                .Select(c => new OpcijaCenovnikaDTO
+                {
+                    CenovnikId = c.Id,
+                    KategorijaPutnikaId = c.KategorijaPutnikaId,
+                    KategorijaPutnika = c.KategorijaPutnika.Naziv,
+                    Cena = c.Cena,
+                    ValutaOznaka = c.Valuta.Oznaka
+                })
+                .ToListAsync();
+
+            var popusti = await _context.Promocije.AsNoTracking()
+                .Where(p => p.Status == "Aktivan" &&
+                            p.DatumOd < datumPutovanja.AddDays(1) &&
+                            p.DatumDo >= datumPutovanja &&
+                            p.Linije.Any(l => l.LinijaId == polazak.LinijaId))
+                .OrderByDescending(p => p.ProcenatPopusta)
+                .Select(p => new PopustRezervacijeDTO
+                {
+                    Id = p.Id,
+                    Naziv = p.Naziv,
+                    Opis = p.Opis,
+                    ProcenatPopusta = p.ProcenatPopusta
+                })
+                .ToListAsync();
+
+            return Ok(new RezervacijaCenaDTO { Cenovnici = cenovnici, Popusti = popusti });
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Došlo je do interne greške na serveru.");
+        }
+    }
+
     // Create: privremeno drži odabrana mesta 15 minuta.
     [HttpPost]
     public async Task<IActionResult> Create(KreirajRezervacijuDTO dto)
@@ -47,6 +105,43 @@ public class RezervacijaController : ControllerBase
 
             if (ids.Count == 0) return BadRequest("Izaberite najmanje jedno mesto.");
 
+            var datumPutovanja = polazak.VremePolaska.Date;
+            var cenovnik = await _context.Cenovnici
+                .Include(c => c.Valuta)
+                .FirstOrDefaultAsync(c => c.Id == dto.CenovnikId &&
+                    c.LinijaId == polazak.LinijaId &&
+                    c.Status == "Aktivan" &&
+                    c.TipPretplateId == null &&
+                    c.DatumVazenjaOd <= datumPutovanja &&
+                    (c.DatumVazenjaDo == null || c.DatumVazenjaDo >= datumPutovanja) &&
+                    c.KategorijaPutnika.Status == "Aktivan" &&
+                    c.Valuta.Status == "Aktivan");
+            if (cenovnik is null)
+                return BadRequest("Izabrana cena više nije važeća za ovaj polazak.");
+
+            Promocija? promocija = null;
+            if (dto.PromocijaId.HasValue)
+            {
+                promocija = await _context.Promocije
+                    .FirstOrDefaultAsync(p => p.Id == dto.PromocijaId.Value &&
+                        p.Status == "Aktivan" &&
+                        p.DatumOd < datumPutovanja.AddDays(1) &&
+                        p.DatumDo >= datumPutovanja &&
+                        p.Linije.Any(l => l.LinijaId == polazak.LinijaId));
+                if (promocija is null)
+                    return BadRequest("Izabrani popust više nije dostupan za ovaj polazak.");
+            }
+
+            var procenatPopusta = promocija?.ProcenatPopusta ?? 0;
+            dto.UkupnaCena = decimal.Round(
+                cenovnik.Cena * ids.Count * (100 - procenatPopusta) / 100,
+                2,
+                MidpointRounding.AwayFromZero);
+            dto.CenaPoOsobi = cenovnik.Cena;
+            dto.ProcenatPopusta = procenatPopusta;
+            dto.CenovnikId = cenovnik.Id;
+            dto.ValutaOznaka = cenovnik.Valuta.Oznaka.Trim();
+            dto.NazivPromocije = promocija?.Naziv;
 
             var now = DateTime.Now;
             //var unavailableIds = polazak.zauzetaMesta.Select(id => int.Parse(id)).ToList();
@@ -65,11 +160,18 @@ public class RezervacijaController : ControllerBase
             else
             {
                 Console.WriteLine("!!!!!!!!!!!!!Zahtev za prijavu (" + dto.Email + ") poslat na " + RezervacijaCreateQueueName + ", ali niko nije pretplacen - zahtev je izgubljen");
+                return StatusCode(503, "Rezervacija trenutno nije dostupna. Pokušajte ponovo.");
             }
 
 
 
-            return Ok();
+            return Ok(new
+            {
+                dto.UkupnaCena,
+                dto.ValutaOznaka,
+                dto.NazivPromocije,
+                ProcenatPopusta = procenatPopusta
+            });
 
         }
         catch (Exception e)
@@ -86,6 +188,7 @@ public class RezervacijaController : ControllerBase
         {
             var r = await _context.Rezervacije
                 .Include(x => x.Polazak).ThenInclude(p => p.Linija)
+                .Include(x => x.Promocija)
                 .FirstOrDefaultAsync(x => x.Email == email);
             if (r is null) return NotFound("Rezervacija nije pronađena.");
             /*if (r.Status == "U obradi" && r.RokVazenja <= DateTime.Now)
@@ -105,6 +208,11 @@ public class RezervacijaController : ControllerBase
                 r.Email,
                 r.BrojPutnika,
                 r.UkupnaCena,
+                ValutaOznaka = _context.Cenovnici
+                    .Where(c => c.Id == r.CenovnikId)
+                    .Select(c => c.Valuta.Oznaka)
+                    .FirstOrDefault(),
+                NazivPromocije = r.Promocija == null ? null : r.Promocija.Naziv,
                 r.PolazakId,
                 VremePolaska = r.Polazak.VremePolaska,
                 VremeDolaska = r.Polazak.VremeDolaska,
@@ -136,12 +244,19 @@ public class RezervacijaController : ControllerBase
                 return BadRequest("Izaberite jedinstvena mesta.");
 
             r.BrojPutnika = ids.Count;
+            if (r.CenaPoOsobi.HasValue)
+            {
+                r.UkupnaCena = decimal.Round(
+                    r.CenaPoOsobi.Value * ids.Count * (100 - r.ProcenatPopusta) / 100,
+                    2,
+                    MidpointRounding.AwayFromZero);
+            }
             r.RezervisanaMesta = string.Join(", ", ids);
             r.ImePutnika = dto.ImePutnika.Trim();
             r.PrezimePutnika = dto.PrezimePutnika.Trim();
             r.Email = dto.Email.Trim().ToLowerInvariant();
             await _context.SaveChangesAsync();
-            return NoContent();
+            return Ok(new { r.UkupnaCena });
 
         }
         catch (Exception)

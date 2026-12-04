@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import {
   linijaService,
@@ -13,6 +13,7 @@ import type {
   LinijaDto,
   PolazakDto,
   PromocijaDto,
+  RezervacijaCenaDto,
   RezervacijaPotvrdaDto,
   StanicaDto,
   VrstaLinijeDto,
@@ -120,6 +121,9 @@ export default function App({ initialSection = 'home' }: AppProps) {
   // Stanje procesa rezervacije.
   const [searchResults, setSearchResults] = useState<PolazakDto[]>([]);
   const [selectedDeparture, setSelectedDeparture] = useState<PolazakDto | null>(null);
+  const [reservationPricing, setReservationPricing] = useState<RezervacijaCenaDto | null>(null);
+  const [pricingLoading, setPricingLoading] = useState(false);
+  const pricingRequestId = useRef(0);
   const [reservation, setReservation] = useState<RezervacijaPotvrdaDto | null>(null);
   const [myTickets, setMyTickets] = useState<MojaKartaDto[]>([]);
   const [ticketsEmail, setTicketsEmail] = useState('');
@@ -303,11 +307,14 @@ export default function App({ initialSection = 'home' }: AppProps) {
 
   /** Pretražuje polaske na osnovu izabranih stanica i datuma putovanja. */
   async function searchDepartures(criteria: { from: string; to: string; date: string }) {
+    pricingRequestId.current += 1;
     setBusy(true);
     setError('');
     setNotice('');
     setSearchResults([]);
     setSelectedDeparture(null);
+    setReservationPricing(null);
+    setPricingLoading(false);
     setReservation(null);
 
     try {
@@ -326,6 +333,31 @@ export default function App({ initialSection = 'home' }: AppProps) {
     }
   }
 
+  /** Učitava cene i važeće promocije za polazak koji je izabran. */
+  async function selectDeparture(departure: PolazakDto | null) {
+    const requestId = ++pricingRequestId.current;
+    setSelectedDeparture(departure);
+    setReservationPricing(null);
+    setReservation(null);
+    setError('');
+    if (!departure) {
+      setPricingLoading(false);
+      return;
+    }
+
+    setPricingLoading(true);
+    try {
+      const pricing = await rezervacijaService.getPrices(departure.id);
+      if (requestId === pricingRequestId.current) setReservationPricing(pricing);
+    } catch (pricingError) {
+      if (requestId === pricingRequestId.current) {
+        setError(getErrorMessage(pricingError, 'Cene i popusti nisu mogli biti učitani.'));
+      }
+    } finally {
+      if (requestId === pricingRequestId.current) setPricingLoading(false);
+    }
+  }
+
   /** Kreira rezervaciju za izabrani polazak i sedišta. */
   async function createReservation(data: CreateRezervacijaDto) {
     if (data.mestoIds.length === 0) {
@@ -340,9 +372,10 @@ export default function App({ initialSection = 'home' }: AppProps) {
     setBusy(true);
     setError('');
     try {
-      await rezervacijaService.create(data);
-      setReservation(data);
+      const quote = await rezervacijaService.create(data);
+      setReservation({ ...data, ...quote });
       setSelectedDeparture(null);
+      setReservationPricing(null);
     } catch (reservationError) {
       setError(getErrorMessage(reservationError, 'Rezervacija nije uspela.'));
     } finally {
@@ -368,10 +401,11 @@ export default function App({ initialSection = 'home' }: AppProps) {
 
   /** Čuva izmenjene podatke i osvežava prikaz karte. */
   async function updateMyTicket(id: number, data: UpdateRezervacijaDto) {
-    await rezervacijaService.update(id, data);
+    const updated = await rezervacijaService.update(id, data);
     setMyTickets((current) => current.map((ticket) => ticket.id === id
       ? {
         ...ticket,
+        ukupnaCena: updated.ukupnaCena,
         imePutnika: data.imePutnika,
         prezimePutnika: data.prezimePutnika,
         email: data.email,
@@ -383,9 +417,12 @@ export default function App({ initialSection = 'home' }: AppProps) {
   }
 
   function resetReservation() {
+    pricingRequestId.current += 1;
     setReservation(null);
     setSearchResults([]);
     setSelectedDeparture(null);
+    setReservationPricing(null);
+    setPricingLoading(false);
     setError('');
     setNotice('');
   }
@@ -439,6 +476,7 @@ export default function App({ initialSection = 'home' }: AppProps) {
             <DeparturesPage
               departures={departures}
               lines={lines}
+              promotions={promotions}
               search={departureSearch}
               onSearch={setDepartureSearch}
               onAdd={() => openEntityModal('polazak')}
@@ -472,12 +510,15 @@ export default function App({ initialSection = 'home' }: AppProps) {
           {section === 'rezervacija' && (
             <ReservationPage
               stations={stations}
+              promotions={promotions}
               results={searchResults}
               selectedDeparture={selectedDeparture}
+              pricing={reservationPricing}
+              pricingLoading={pricingLoading}
               reservation={reservation}
               busy={busy}
               onSearch={(criteria) => void searchDepartures(criteria)}
-              onSelectDeparture={setSelectedDeparture}
+              onSelectDeparture={(departure) => void selectDeparture(departure)}
               onCreateReservation={(data) => void createReservation(data)}
               onNewSearch={resetReservation}
             />

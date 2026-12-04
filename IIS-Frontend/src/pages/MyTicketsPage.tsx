@@ -192,7 +192,8 @@ export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch
               {ticket.ukupnaCena != null && (
                 <div className="ticket-price">
                   <small>UKUPNA CENA</small>
-                  <strong>{ticket.ukupnaCena.toLocaleString('sr-RS')} RSD</strong>
+                  <strong>{ticket.ukupnaCena.toLocaleString('sr-RS')} {ticket.valutaOznaka ?? ''}</strong>
+                  {ticket.nazivPromocije && <span className="ticket-discount">Popust: {ticket.nazivPromocije}</span>}
                 </div>
               )}
               {canEdit(ticket) && (
