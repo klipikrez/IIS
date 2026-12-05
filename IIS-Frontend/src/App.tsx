@@ -7,6 +7,10 @@ import {
   rezervacijaService,
   stanicaService,
   vrstaLinijeService,
+  kategorijaPutnikaService,
+  tipPretplateService,
+  valutaService,
+  cenovnikService,
 } from './api';
 import type {
   CreateRezervacijaDto,
@@ -17,6 +21,10 @@ import type {
   RezervacijaPotvrdaDto,
   StanicaDto,
   VrstaLinijeDto,
+  KategorijaPutnikaDto,
+  TipPretplateDto,
+  ValutaDto,
+  CenovnikDto,
 } from './model';
 import { Sidebar, type AppSection } from './components/layout/Sidebar';
 import { PageHeader } from './components/layout/PageHeader';
@@ -29,6 +37,10 @@ import type {
   LineFormData,
   PromotionFormData,
   StationFormData,
+  CenovnikFormData,
+  KategorijaPutnikaFormData,
+  TipPretplateFormData,
+  ValutaFormData,
 } from './components/forms/formTypes';
 import { DashboardPage } from './pages/DashboardPage';
 import { StationsPage } from './pages/StationsPage';
@@ -37,13 +49,17 @@ import { DeparturesPage } from './pages/DeparturesPage';
 import { PromotionsPage } from './pages/PromotionsPage';
 import { ReservationPage } from './pages/ReservationPage';
 import { MyTicketsPage } from './pages/MyTicketsPage';
+import { KategorijePutnikaPage } from './pages/KategorijePutnikaPage';
+import { TipoviPretplatePage } from './pages/TipoviPretplatePage';
+import { ValutePage } from './pages/ValutePage';
+import { CenovniciPage } from './pages/CenovniciPage';
 import type { MojaKartaDto, UpdateRezervacijaDto } from './model/RezervacijaDto';
 
 interface AppProps {
   initialSection?: AppSection;
 }
 
-const ROUTES: Record<AppSection, '/' | '/rezervacija' | '/moje-karte' | '/administracija/stanice' | '/administracija/linije' | '/administracija/polasci' | '/administracija/promocije'> = {
+const ROUTES: Record<AppSection, string> = {
   home: '/',
   rezervacija: '/rezervacija',
   karte: '/moje-karte',
@@ -51,6 +67,11 @@ const ROUTES: Record<AppSection, '/' | '/rezervacija' | '/moje-karte' | '/admini
   linije: '/administracija/linije',
   polasci: '/administracija/polasci',
   promocije: '/administracija/promocije',
+  
+  kategorijePutnika: '/administracija/kategorije-putnika',
+  tipoviPretplate: '/administracija/tipovi-pretplate',
+  valute: '/administracija/valute',
+  cenovnici: '/administracija/cenovnici',
 };
 
 const SECTION_TITLES: Record<AppSection, string> = {
@@ -61,6 +82,10 @@ const SECTION_TITLES: Record<AppSection, string> = {
   linije: 'Linije',
   polasci: 'Polasci',
   promocije: 'Promocije',
+  kategorijePutnika: 'Kategorije putnika',
+  tipoviPretplate: 'Tipovi pretplate',
+  valute: 'Valute',
+  cenovnici: 'Cenovnici',
 };
 
 const EMPTY_STATION: StationFormData = { naziv: '', naselje: '', status: 'Aktivan' };
@@ -71,6 +96,35 @@ const EMPTY_LINE: LineFormData = {
 const EMPTY_DEPARTURE: DepartureFormData = { status: 'Aktivan', vremePolaska: '', vremeDolaska: '', linijaId: 0 };
 const EMPTY_PROMOTION: PromotionFormData = {
   naziv: '', opis: '', procenatPopusta: 0, datumOd: '', datumDo: '', status: 'Aktivan', linijaIds: [],
+};
+const EMPTY_KATEGORIJA_PUTNIKA: KategorijaPutnikaFormData = {
+  naziv: '',
+  minimalneGodine: null,
+  maksimalneGodine: null,
+  status: 'Aktivan',
+};
+
+const EMPTY_TIP_PRETPLATE: TipPretplateFormData = {
+  naziv: '',
+  trajanjeDana: 30,
+  status: 'Aktivan',
+};
+
+const EMPTY_VALUTA: ValutaFormData = {
+  naziv: '',
+  oznaka: '',
+  status: 'Aktivan',
+};
+
+const EMPTY_CENOVNIK: CenovnikFormData = {
+  linijaId: 0,
+  kategorijaPutnikaId: 0,
+  tipPretplateId: null,
+  valutaId: 0,
+  cena: 0,
+  datumVazenjaOd: '',
+  datumVazenjaDo: null,
+  status: 'Aktivan',
 };
 
 /** Pretvara datum iz API-ja u vrednost koju prihvata input[type=datetime-local]. */
@@ -99,6 +153,10 @@ export default function App({ initialSection = 'home' }: AppProps) {
   const [lineTypes, setLineTypes] = useState<VrstaLinijeDto[]>([]);
   const [departures, setDepartures] = useState<PolazakDto[]>([]);
   const [promotions, setPromotions] = useState<PromocijaDto[]>([]);
+  const [kategorijePutnika, setKategorijePutnika] = useState<KategorijaPutnikaDto[]>([]);
+  const [tipoviPretplate, setTipoviPretplate] = useState<TipPretplateDto[]>([]);
+  const [valute, setValute] = useState<ValutaDto[]>([]);
+  const [cenovnici, setCenovnici] = useState<CenovnikDto[]>([]);
 
   // Zajedničko stanje za obaveštenja i modal forme.
   const [loading, setLoading] = useState(false);
@@ -112,11 +170,21 @@ export default function App({ initialSection = 'home' }: AppProps) {
   const [departureSearch, setDepartureSearch] = useState('');
   const [promotionSearch, setPromotionSearch] = useState('');
 
+  const [kategorijaSearch, setKategorijaSearch] = useState('');
+  const [tipPretplateSearch, setTipPretplateSearch] = useState('');
+  const [valutaSearch, setValutaSearch] = useState('');
+  const [cenovnikSearch, setCenovnikSearch] = useState('');
+
   // Vrednosti formi za svaki tip šifarnika.
   const [stationForm, setStationForm] = useState<StationFormData>(EMPTY_STATION);
   const [lineForm, setLineForm] = useState<LineFormData>(EMPTY_LINE);
   const [departureForm, setDepartureForm] = useState<DepartureFormData>(EMPTY_DEPARTURE);
   const [promotionForm, setPromotionForm] = useState<PromotionFormData>(EMPTY_PROMOTION);
+
+  const [kategorijaPutnikaForm, setKategorijaPutnikaForm] = useState<KategorijaPutnikaFormData>(EMPTY_KATEGORIJA_PUTNIKA);
+  const [tipPretplateForm, setTipPretplateForm] = useState<TipPretplateFormData>(EMPTY_TIP_PRETPLATE);
+  const [valutaForm, setValutaForm] = useState<ValutaFormData>(EMPTY_VALUTA);
+  const [cenovnikForm, setCenovnikForm] = useState<CenovnikFormData>(EMPTY_CENOVNIK);
 
   // Stanje procesa rezervacije.
   const [searchResults, setSearchResults] = useState<PolazakDto[]>([]);
@@ -135,19 +203,37 @@ export default function App({ initialSection = 'home' }: AppProps) {
     setLoading(true);
     setError('');
     try {
-      const [stationData, lineData, departureData, promotionData, lineTypeData] = await Promise.all([
-        stanicaService.getAll(),
-        linijaService.getAll(),
-        polazakService.getAll(),
-        promocijaService.getAll(),
-        vrstaLinijeService.getAll(),
-      ]);
+      const [
+  stationData,
+  lineData,
+  departureData,
+  promotionData,
+  lineTypeData,
+  kategorijeData,
+  tipoviPretplateData,
+  valuteData,
+  cenovniciData,
+] = await Promise.all([
+  stanicaService.getAll(),
+  linijaService.getAll(),
+  polazakService.getAll(),
+  promocijaService.getAll(),
+  vrstaLinijeService.getAll(),
+  kategorijaPutnikaService.getAll(),
+  tipPretplateService.getAll(),
+  valutaService.getAll(),
+  cenovnikService.getAll(),
+]);
 
       setStations(stationData);
       setLines(lineData);
       setDepartures(departureData);
       setPromotions(promotionData);
       setLineTypes(lineTypeData);
+      setKategorijePutnika(kategorijeData);
+      setTipoviPretplate(tipoviPretplateData);
+      setValute(valuteData);
+      setCenovnici(cenovniciData);
     } catch (requestError) {
       setError(getErrorMessage(requestError, 'Greška pri učitavanju podataka.'));
     } finally {
@@ -168,7 +254,11 @@ export default function App({ initialSection = 'home' }: AppProps) {
   }
 
   /** Priprema odgovarajuću formu za dodavanje ili izmenu zapisa. */
-  function openEntityModal(type: EntityType, item?: StanicaDto | LinijaDto | PolazakDto | PromocijaDto) {
+  function openEntityModal(
+  type: EntityType,
+  item?: StanicaDto | LinijaDto | PolazakDto | PromocijaDto |
+    KategorijaPutnikaDto | TipPretplateDto | ValutaDto | CenovnikDto
+) {
     setError('');
     setNotice('');
     setEditingId(item?.id ?? null);
@@ -213,6 +303,72 @@ export default function App({ initialSection = 'home' }: AppProps) {
           : { ...EMPTY_PROMOTION });
         break;
       }
+      case 'kategorijaPutnika': {
+  const kategorija = item as KategorijaPutnikaDto | undefined;
+  setKategorijaPutnikaForm(
+    kategorija
+      ? {
+          naziv: kategorija.naziv,
+          minimalneGodine: kategorija.minimalneGodine,
+          maksimalneGodine: kategorija.maksimalneGodine,
+          status: kategorija.status,
+        }
+      : { ...EMPTY_KATEGORIJA_PUTNIKA }
+  );
+  break;
+}
+
+case 'tipPretplate': {
+  const tip = item as TipPretplateDto | undefined;
+  setTipPretplateForm(
+    tip
+      ? {
+          naziv: tip.naziv,
+          trajanjeDana: tip.trajanjeDana,
+          status: tip.status,
+        }
+      : { ...EMPTY_TIP_PRETPLATE }
+  );
+  break;
+}
+
+case 'valuta': {
+  const valuta = item as ValutaDto | undefined;
+  setValutaForm(
+    valuta
+      ? {
+          naziv: valuta.naziv,
+          oznaka: valuta.oznaka,
+          status: valuta.status,
+        }
+      : { ...EMPTY_VALUTA }
+  );
+  break;
+}
+
+case 'cenovnik': {
+  const cenovnik = item as CenovnikDto | undefined;
+  setCenovnikForm(
+    cenovnik
+      ? {
+          linijaId: cenovnik.linijaId,
+          kategorijaPutnikaId: cenovnik.kategorijaPutnikaId,
+          tipPretplateId: cenovnik.tipPretplateId,
+          valutaId: cenovnik.valutaId,
+          cena: cenovnik.cena,
+          datumVazenjaOd: cenovnik.datumVazenjaOd.slice(0, 10),
+          datumVazenjaDo: cenovnik.datumVazenjaDo?.slice(0, 10) ?? null,
+          status: cenovnik.status,
+        }
+      : {
+          ...EMPTY_CENOVNIK,
+          linijaId: lines.find((line) => line.status === 'Aktivan')?.id ?? 0,
+          kategorijaPutnikaId: kategorijePutnika.find((item) => item.status === 'Aktivan')?.id ?? 0,
+          valutaId: valute.find((item) => item.status === 'Aktivan')?.id ?? 0,
+        }
+  );
+  break;
+  }
     }
   }
 
@@ -274,6 +430,64 @@ export default function App({ initialSection = 'home' }: AppProps) {
           else await promocijaService.create(payload);
           break;
         }
+        case 'kategorijaPutnika': {
+          const payload = {
+            ...kategorijaPutnikaForm,
+            minimalneGodine: kategorijaPutnikaForm.minimalneGodine === null
+              ? null
+              : Number(kategorijaPutnikaForm.minimalneGodine),
+            maksimalneGodine: kategorijaPutnikaForm.maksimalneGodine === null
+              ? null
+              : Number(kategorijaPutnikaForm.maksimalneGodine),
+          };
+
+          if (editingId) await kategorijaPutnikaService.update(editingId, payload);
+          else await kategorijaPutnikaService.create(payload);
+          break;
+        }
+
+        case 'tipPretplate': {
+          const payload = {
+            ...tipPretplateForm,
+            trajanjeDana: Number(tipPretplateForm.trajanjeDana),
+          };
+
+          if (editingId) await tipPretplateService.update(editingId, payload);
+          else await tipPretplateService.create(payload);
+          break;
+        }
+
+        case 'valuta': {
+          const payload = {
+            ...valutaForm,
+            oznaka: valutaForm.oznaka.toUpperCase(),
+          };
+
+          if (editingId) await valutaService.update(editingId, payload);
+          else await valutaService.create(payload);
+          break;
+        }
+
+        case 'cenovnik': {
+          const payload = {
+            ...cenovnikForm,
+            linijaId: Number(cenovnikForm.linijaId),
+            kategorijaPutnikaId: Number(cenovnikForm.kategorijaPutnikaId),
+            tipPretplateId: cenovnikForm.tipPretplateId === null
+              ? null
+              : Number(cenovnikForm.tipPretplateId),
+            valutaId: Number(cenovnikForm.valutaId),
+            cena: Number(cenovnikForm.cena),
+            datumVazenjaOd: new Date(cenovnikForm.datumVazenjaOd).toISOString(),
+            datumVazenjaDo: cenovnikForm.datumVazenjaDo
+              ? new Date(cenovnikForm.datumVazenjaDo).toISOString()
+              : null,
+          };
+
+          if (editingId) await cenovnikService.update(editingId, payload);
+          else await cenovnikService.create(payload);
+          break;
+        }
       }
 
       closeEntityModal();
@@ -297,6 +511,22 @@ export default function App({ initialSection = 'home' }: AppProps) {
         case 'linija': await linijaService.delete(id); break;
         case 'polazak': await polazakService.delete(id); break;
         case 'promocija': await promocijaService.delete(id); break;
+
+        case 'kategorijaPutnika':
+          await kategorijaPutnikaService.updateStatus(id, 'Pasivan');
+          break;
+
+        case 'tipPretplate':
+          await tipPretplateService.updateStatus(id, 'Pasivan');
+          break;
+
+        case 'valuta':
+          await valutaService.updateStatus(id, 'Pasivan');
+          break;
+
+        case 'cenovnik':
+          await cenovnikService.updateStatus(id, 'Pasivan');
+          break;
       }
       setNotice('Zapis je obrisan.');
       await loadData();
@@ -496,6 +726,54 @@ export default function App({ initialSection = 'home' }: AppProps) {
             />
           )}
 
+          {section === 'kategorijePutnika' && (
+            <KategorijePutnikaPage
+              kategorije={kategorijePutnika}
+              search={kategorijaSearch}
+              onSearch={setKategorijaSearch}
+              onAdd={() => openEntityModal('kategorijaPutnika')}
+              onEdit={(item) => openEntityModal('kategorijaPutnika', item)}
+              onDelete={(id) => void deleteEntity('kategorijaPutnika', id)}
+            />
+          )}
+
+          {section === 'tipoviPretplate' && (
+            <TipoviPretplatePage
+              tipovi={tipoviPretplate}
+              search={tipPretplateSearch}
+              onSearch={setTipPretplateSearch}
+              onAdd={() => openEntityModal('tipPretplate')}
+              onEdit={(item) => openEntityModal('tipPretplate', item)}
+              onDelete={(id) => void deleteEntity('tipPretplate', id)}
+            />
+          )}
+
+          {section === 'valute' && (
+            <ValutePage
+              valute={valute}
+              search={valutaSearch}
+              onSearch={setValutaSearch}
+              onAdd={() => openEntityModal('valuta')}
+              onEdit={(item) => openEntityModal('valuta', item)}
+              onDelete={(id) => void deleteEntity('valuta', id)}
+            />
+          )}
+
+          {section === 'cenovnici' && (
+            <CenovniciPage
+              cenovnici={cenovnici}
+              linije={lines}
+              kategorije={kategorijePutnika}
+              tipoviPretplate={tipoviPretplate}
+              valute={valute}
+              search={cenovnikSearch}
+              onSearch={setCenovnikSearch}
+              onAdd={() => openEntityModal('cenovnik')}
+              onEdit={(item) => openEntityModal('cenovnik', item)}
+              onDelete={(id) => void deleteEntity('cenovnik', id)}
+            />
+          )}
+
           {section === 'karte' && (
             <MyTicketsPage
               tickets={myTickets}
@@ -529,26 +807,41 @@ export default function App({ initialSection = 'home' }: AppProps) {
       </main>
 
       {modalType && (
-        <EntityModal
-          type={modalType}
-          editing={editingId !== null}
-          busy={busy}
-          error={error}
-          stations={stations}
-          lines={lines}
-          lineTypes={lineTypes}
-          stationValue={stationForm}
-          lineValue={lineForm}
-          departureValue={departureForm}
-          promotionValue={promotionForm}
-          onStationChange={setStationForm}
-          onLineChange={setLineForm}
-          onDepartureChange={setDepartureForm}
-          onPromotionChange={setPromotionForm}
-          onSubmit={saveEntity}
-          onClose={closeEntityModal}
-        />
-      )}
+  <EntityModal
+    type={modalType}
+    editing={editingId !== null}
+    busy={busy}
+    error={error}
+    stations={stations}
+    lines={lines}
+    lineTypes={lineTypes}
+
+    kategorije={kategorijePutnika}
+    tipoviPretplate={tipoviPretplate}
+    valute={valute}
+
+    stationValue={stationForm}
+    lineValue={lineForm}
+    departureValue={departureForm}
+    promotionValue={promotionForm}
+    kategorijaPutnikaValue={kategorijaPutnikaForm}
+    tipPretplateValue={tipPretplateForm}
+    valutaValue={valutaForm}
+    cenovnikValue={cenovnikForm}
+
+    onStationChange={setStationForm}
+    onLineChange={setLineForm}
+    onDepartureChange={setDepartureForm}
+    onPromotionChange={setPromotionForm}
+    onKategorijaPutnikaChange={setKategorijaPutnikaForm}
+    onTipPretplateChange={setTipPretplateForm}
+    onValutaChange={setValutaForm}
+    onCenovnikChange={setCenovnikForm}
+
+    onSubmit={saveEntity}
+    onClose={closeEntityModal}
+  />
+  )}
       <ExchangeRateWidget />
     </div>
   );

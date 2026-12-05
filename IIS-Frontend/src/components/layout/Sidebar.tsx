@@ -1,7 +1,31 @@
-import { ChevronRight, LayoutDashboard, MapPinned, Route, ShieldCheck, Tags, Ticket, TrainFront } from 'lucide-react';
+import {
+  ChevronRight,
+  LayoutDashboard,
+  MapPinned,
+  Route,
+  ShieldCheck,
+  Tags,
+  Ticket,
+  TrainFront,
+  Users,
+  CalendarDays,
+  Coins,
+  Receipt,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-export type AppSection = 'home' | 'rezervacija' | 'karte' | 'stanice' | 'linije' | 'polasci' | 'promocije';
+export type AppSection =
+  | 'home'
+  | 'rezervacija'
+  | 'karte'
+  | 'stanice'
+  | 'linije'
+  | 'polasci'
+  | 'promocije'
+  | 'kategorijePutnika'
+  | 'tipoviPretplate'
+  | 'valute'
+  | 'cenovnici';
 
 interface SidebarProps {
   activeSection: AppSection;
@@ -16,6 +40,10 @@ const navigation: { id: AppSection; label: string; icon: LucideIcon }[] = [
   { id: 'linije', label: 'Linije', icon: Route },
   { id: 'polasci', label: 'Polasci', icon: TrainFront },
   { id: 'promocije', label: 'Promocije', icon: Tags },
+  { id: 'kategorijePutnika', label: 'Kategorije putnika', icon: Users },
+  { id: 'tipoviPretplate', label: 'Tipovi pretplate', icon: CalendarDays },
+  { id: 'valute', label: 'Valute', icon: Coins },
+  { id: 'cenovnici', label: 'Cenovnici', icon: Receipt },
 ];
 
 /** Glavna navigacija aplikacije. */

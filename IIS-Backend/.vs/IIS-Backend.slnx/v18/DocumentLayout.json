@@ -1,133 +1,131 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\",
+  "WorkspaceRootPath": "D:\\IIS\\IIS\\IIS-Backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\controllers\\polazakcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\polazakcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\controllers\\linijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\linijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\linija.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\linija.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\events\\rezervacijaevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\events\\rezervacijaevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\controllers\\rezervacijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\rezervacijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261204011137_cena.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:IIS-Backend\\Migrations\\20261204011137_cena.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\polazak.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\polazak.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\hostedservices\\rezervacijaqueueconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\hostedservices\\rezervacijaqueueconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\migrations\\20261203152612_removedreservationrok.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\migrations\\20261203152612_removedreservationrok.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\controllers\\exchangeratecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\exchangeratecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\services\\exchangerateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\services\\exchangerateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\dtos\\exchangeratedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\dtos\\exchangeratedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\migrations\\20261203152612_removedreservationrok.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\hostedservices\\rezervacijaqueueconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\hostedservices\\rezervacijaqueueconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\valutacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\valutacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\tippretplatecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\tippretplatecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\kategorijaputnikacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\kategorijaputnikacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\cenovnikcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\cenovnikcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\polazakcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\polazakcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\linijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\linijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\polazak.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\polazak.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\migrations\\20261203152612_removedreservationrok.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\migrations\\20261203152612_removedreservationrok.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\exchangeratecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\exchangeratecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\services\\exchangerateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\services\\exchangerateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\dtos\\exchangeratedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\dtos\\exchangeratedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\migrations\\20261203152612_removedreservationrok.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\migrations\\20261203152612_removedreservationrok.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\rezervacija.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\rezervacija.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\rezervacija.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\vrstalinije.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\vrstalinije.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\vrstalinije.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\valuta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\valuta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\valuta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\tippretplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\tippretplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\tippretplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\stanica.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\stanica.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\stanica.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\promokod.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\promokod.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\promokod.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\promocija.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\promocija.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\promocija.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\pretplatnakarta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\pretplatnakarta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\pretplatnakarta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\kategorijaputnika.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\kategorijaputnika.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\kategorijaputnika.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\models\\cenovnik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\models\\cenovnik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\models\\cenovnik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203095713_refaktorisanje-c1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:IIS-Backend\\Migrations\\20261203095713_refaktorisanje-c1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203095713_refaktorisanje-c1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203095048_refaktorisanje-c1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:IIS-Backend\\Migrations\\20261203095048_refaktorisanje-c1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203095048_refaktorisanje-c1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\controllers\\stanicacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\stanicacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\stanicacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\controllers\\promocijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\controllers\\promocijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\controllers\\promocijacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\migrations\\contextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\migrations\\contextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\migrations\\contextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|c:\\users\\nik0la2\\bob\\iis\\iis-backend\\iis-backend\\migrations\\20261203101656_initialcreate-c2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|d:\\iis\\iis\\iis-backend\\iis-backend\\migrations\\20261203101656_initialcreate-c2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{41724ACE-EED3-6E75-F422-09BBF8590CF4}|IIS-Backend\\IIS-Backend.csproj|solutionrelative:iis-backend\\migrations\\20261203101656_initialcreate-c2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -142,81 +140,52 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "20261204011137_cena.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261204011137_cena.cs",
-              "RelativeDocumentMoniker": "IIS-Backend\\Migrations\\20261204011137_cena.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261204011137_cena.cs",
-              "RelativeToolTip": "IIS-Backend\\Migrations\\20261204011137_cena.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T01:11:38.019Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "RezervacijaController.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\RezervacijaController.cs",
-              "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\RezervacijaController.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\RezervacijaController.cs",
-              "RelativeToolTip": "IIS-Backend\\Controllers\\RezervacijaController.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAYwDUAAAASAAAAAAAAAA==",
+              "Title": "KategorijaPutnikaController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\KategorijaPutnikaController.cs",
+              "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\KategorijaPutnikaController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\KategorijaPutnikaController.cs",
+              "RelativeToolTip": "IIS-Backend\\Controllers\\KategorijaPutnikaController.cs",
+              "ViewState": "AgIAAM8AAAAAAAAAAAAwwOUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T23:45:54.912Z",
+              "WhenOpened": "2026-12-05T19:10:55.933Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "RezervacijaEvent.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Events\\RezervacijaEvent.cs",
-              "RelativeDocumentMoniker": "IIS-Backend\\Events\\RezervacijaEvent.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Events\\RezervacijaEvent.cs",
-              "RelativeToolTip": "IIS-Backend\\Events\\RezervacijaEvent.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAgAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "CenovnikController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\CenovnikController.cs",
+              "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\CenovnikController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\CenovnikController.cs",
+              "RelativeToolTip": "IIS-Backend\\Controllers\\CenovnikController.cs",
+              "ViewState": "AgIAAPgAAAAAAAAAAAAcwB8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T21:27:04.362Z",
+              "WhenOpened": "2026-12-05T19:06:30.223Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Linija.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Linija.cs",
-              "RelativeDocumentMoniker": "IIS-Backend\\Models\\Linija.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Linija.cs",
-              "RelativeToolTip": "IIS-Backend\\Models\\Linija.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAsAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T13:31:57.843Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 7,
               "Title": "LinijaController.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\LinijaController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\LinijaController.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\LinijaController.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\LinijaController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\LinijaController.cs",
               "RelativeToolTip": "IIS-Backend\\Controllers\\LinijaController.cs",
               "ViewState": "AgIAAE4AAAAAAAAAAADwv1gAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T23:42:33.87Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 6,
               "Title": "PolazakController.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\PolazakController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\PolazakController.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\PolazakController.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\PolazakController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\PolazakController.cs",
               "RelativeToolTip": "IIS-Backend\\Controllers\\PolazakController.cs",
               "ViewState": "AgIAALIAAAAAAAAAAAAAwMcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -226,27 +195,54 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "Polazak.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Polazak.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Polazak.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\Polazak.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Polazak.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Polazak.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\Polazak.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T13:32:03.151Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\appsettings.json",
+              "RelativeDocumentMoniker": "IIS-Backend\\appsettings.json",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\appsettings.json",
+              "RelativeToolTip": "IIS-Backend\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAD2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-03T10:16:11.05Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 3,
+              "Title": "TipPretplateController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\TipPretplateController.cs",
+              "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\TipPretplateController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\TipPretplateController.cs",
+              "RelativeToolTip": "IIS-Backend\\Controllers\\TipPretplateController.cs",
+              "ViewState": "AgIAALwAAAAAAAAAAAAwwNcAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T19:11:43.49Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "RezervacijaQueueConsumer.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\HostedServices\\RezervacijaQueueConsumer.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\HostedServices\\RezervacijaQueueConsumer.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\HostedServices\\RezervacijaQueueConsumer.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\HostedServices\\RezervacijaQueueConsumer.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\HostedServices\\RezervacijaQueueConsumer.cs",
               "RelativeToolTip": "IIS-Backend\\HostedServices\\RezervacijaQueueConsumer.cs",
-              "ViewState": "AgIAABoAAAAAAAAAAAAuwB0AAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAAADMAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T20:00:38.179Z",
               "EditorCaption": "",
@@ -254,25 +250,38 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 2,
+              "Title": "ValutaController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\ValutaController.cs",
+              "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\ValutaController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\ValutaController.cs",
+              "RelativeToolTip": "IIS-Backend\\Controllers\\ValutaController.cs",
+              "ViewState": "AgIAALIAAAAAAAAAAAAwwNUAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T19:11:56.862Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "20261203152612_removedReservationRok.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203152612_removedReservationRok.Designer.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203152612_removedReservationRok.Designer.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Migrations\\20261203152612_removedReservationRok.Designer.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203152612_removedReservationRok.Designer.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203152612_removedReservationRok.Designer.cs",
               "RelativeToolTip": "IIS-Backend\\Migrations\\20261203152612_removedReservationRok.Designer.cs",
               "ViewState": "AgIAAPYBAAAAAAAAAAAnwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T22:11:57.6Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 30,
               "Title": "ContextModelSnapshot.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\ContextModelSnapshot.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\ContextModelSnapshot.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Migrations\\ContextModelSnapshot.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\ContextModelSnapshot.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\ContextModelSnapshot.cs",
               "RelativeToolTip": "IIS-Backend\\Migrations\\ContextModelSnapshot.cs",
               "ViewState": "AgIAAP0BAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -281,11 +290,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "ExchangeRateController.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\ExchangeRateController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\ExchangeRateController.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\ExchangeRateController.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\ExchangeRateController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\ExchangeRateController.cs",
               "RelativeToolTip": "IIS-Backend\\Controllers\\ExchangeRateController.cs",
               "ViewState": "AgIAABQAAAAAAAAAAAAgwBIAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -294,11 +303,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Program.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Program.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Program.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Program.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Program.cs",
               "RelativeToolTip": "IIS-Backend\\Program.cs",
               "ViewState": "AgIAABEAAAAAAAAAAAAawB8AAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -307,11 +316,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "ExchangeRateService.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Services\\ExchangeRateService.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Services\\ExchangeRateService.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Services\\ExchangeRateService.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Services\\ExchangeRateService.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Services\\ExchangeRateService.cs",
               "RelativeToolTip": "IIS-Backend\\Services\\ExchangeRateService.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAIA4wGcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -320,11 +329,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "ExchangeRateDto.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\DTOs\\ExchangeRateDto.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\DTOs\\ExchangeRateDto.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\DTOs\\ExchangeRateDto.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\DTOs\\ExchangeRateDto.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\DTOs\\ExchangeRateDto.cs",
               "RelativeToolTip": "IIS-Backend\\DTOs\\ExchangeRateDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -333,24 +342,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\appsettings.json",
-              "RelativeDocumentMoniker": "IIS-Backend\\appsettings.json",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\appsettings.json",
-              "RelativeToolTip": "IIS-Backend\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-03T10:16:11.05Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 14,
               "Title": "20261203152612_removedReservationRok.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203152612_removedReservationRok.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203152612_removedReservationRok.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Migrations\\20261203152612_removedReservationRok.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203152612_removedReservationRok.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203152612_removedReservationRok.cs",
               "RelativeToolTip": "IIS-Backend\\Migrations\\20261203152612_removedReservationRok.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAqwC4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -361,9 +357,9 @@
               "$type": "Document",
               "DocumentIndex": 19,
               "Title": "Stanica.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Stanica.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Stanica.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\Stanica.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Stanica.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Stanica.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\Stanica.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -374,9 +370,9 @@
               "$type": "Document",
               "DocumentIndex": 15,
               "Title": "Rezervacija.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Rezervacija.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Rezervacija.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\Rezervacija.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Rezervacija.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Rezervacija.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\Rezervacija.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAAsAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -387,9 +383,9 @@
               "$type": "Document",
               "DocumentIndex": 20,
               "Title": "PromoKod.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\PromoKod.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\PromoKod.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\PromoKod.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\PromoKod.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\PromoKod.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\PromoKod.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -400,9 +396,9 @@
               "$type": "Document",
               "DocumentIndex": 18,
               "Title": "TipPretplate.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\TipPretplate.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\TipPretplate.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\TipPretplate.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\TipPretplate.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\TipPretplate.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\TipPretplate.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -413,9 +409,9 @@
               "$type": "Document",
               "DocumentIndex": 16,
               "Title": "VrstaLinije.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\VrstaLinije.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\VrstaLinije.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\VrstaLinije.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\VrstaLinije.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\VrstaLinije.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\VrstaLinije.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -426,9 +422,9 @@
               "$type": "Document",
               "DocumentIndex": 17,
               "Title": "Valuta.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Valuta.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Valuta.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\Valuta.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Valuta.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Valuta.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\Valuta.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -439,9 +435,9 @@
               "$type": "Document",
               "DocumentIndex": 21,
               "Title": "Promocija.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Promocija.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Promocija.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\Promocija.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Promocija.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Promocija.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\Promocija.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -452,9 +448,9 @@
               "$type": "Document",
               "DocumentIndex": 22,
               "Title": "PretplatnaKarta.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\PretplatnaKarta.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\PretplatnaKarta.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\PretplatnaKarta.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\PretplatnaKarta.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\PretplatnaKarta.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\PretplatnaKarta.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -465,9 +461,9 @@
               "$type": "Document",
               "DocumentIndex": 23,
               "Title": "KategorijaPutnika.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\KategorijaPutnika.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\KategorijaPutnika.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\KategorijaPutnika.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\KategorijaPutnika.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\KategorijaPutnika.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\KategorijaPutnika.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -478,9 +474,9 @@
               "$type": "Document",
               "DocumentIndex": 24,
               "Title": "Cenovnik.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Cenovnik.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Cenovnik.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Models\\Cenovnik.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Cenovnik.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Models\\Cenovnik.cs",
               "RelativeToolTip": "IIS-Backend\\Models\\Cenovnik.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -491,9 +487,9 @@
               "$type": "Document",
               "DocumentIndex": 31,
               "Title": "20261203101656_InitialCreate-c2.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203101656_InitialCreate-c2.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203101656_InitialCreate-c2.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Migrations\\20261203101656_InitialCreate-c2.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203101656_InitialCreate-c2.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203101656_InitialCreate-c2.cs",
               "RelativeToolTip": "IIS-Backend\\Migrations\\20261203101656_InitialCreate-c2.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -504,9 +500,9 @@
               "$type": "Document",
               "DocumentIndex": 25,
               "Title": "Context.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Context.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Context.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Context.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Context.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Context.cs",
               "RelativeToolTip": "IIS-Backend\\Context.cs",
               "ViewState": "AgIAAHgAAAAAAAAAAAAhwC0BAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -518,9 +514,7 @@
               "DocumentIndex": 26,
               "Title": "20261203095713_refaktorisanje-c1.cs",
               "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203095713_refaktorisanje-c1.cs",
-              "RelativeDocumentMoniker": "IIS-Backend\\Migrations\\20261203095713_refaktorisanje-c1.cs",
               "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203095713_refaktorisanje-c1.cs",
-              "RelativeToolTip": "IIS-Backend\\Migrations\\20261203095713_refaktorisanje-c1.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T09:57:13.846Z",
@@ -531,9 +525,7 @@
               "DocumentIndex": 27,
               "Title": "20261203095048_refaktorisanje-c1.cs",
               "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203095048_refaktorisanje-c1.cs",
-              "RelativeDocumentMoniker": "IIS-Backend\\Migrations\\20261203095048_refaktorisanje-c1.cs",
               "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Migrations\\20261203095048_refaktorisanje-c1.cs",
-              "RelativeToolTip": "IIS-Backend\\Migrations\\20261203095048_refaktorisanje-c1.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T09:50:48.607Z",
@@ -543,9 +535,9 @@
               "$type": "Document",
               "DocumentIndex": 28,
               "Title": "StanicaController.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\StanicaController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\StanicaController.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\StanicaController.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\StanicaController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\StanicaController.cs",
               "RelativeToolTip": "IIS-Backend\\Controllers\\StanicaController.cs",
               "ViewState": "AgIAAEUAAAAAAAAAAAAmwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -556,9 +548,9 @@
               "$type": "Document",
               "DocumentIndex": 29,
               "Title": "PromocijaController.cs",
-              "DocumentMoniker": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\PromocijaController.cs",
+              "DocumentMoniker": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\PromocijaController.cs",
               "RelativeDocumentMoniker": "IIS-Backend\\Controllers\\PromocijaController.cs",
-              "ToolTip": "C:\\Users\\Nik0la2\\bob\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\PromocijaController.cs",
+              "ToolTip": "D:\\IIS\\IIS\\IIS-Backend\\IIS-Backend\\Controllers\\PromocijaController.cs",
               "RelativeToolTip": "IIS-Backend\\Controllers\\PromocijaController.cs",
               "ViewState": "AgIAABEAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",

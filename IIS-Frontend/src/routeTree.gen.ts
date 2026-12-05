@@ -13,10 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdministracijaRouteRouteImport } from './routes/administracija/route'
 import { Route as MojeKarteRouteImport } from './routes/moje-karte'
 import { Route as RezervacijaRouteImport } from './routes/rezervacija'
+import { Route as AdministracijaCenovniciRouteImport } from './routes/administracija/cenovnici'
+import { Route as AdministracijaKategorijePutnikaRouteImport } from './routes/administracija/kategorije-putnika'
 import { Route as AdministracijaLinijeRouteImport } from './routes/administracija/linije'
 import { Route as AdministracijaPolasciRouteImport } from './routes/administracija/polasci'
 import { Route as AdministracijaPromocijeRouteImport } from './routes/administracija/promocije'
 import { Route as AdministracijaStaniceRouteImport } from './routes/administracija/stanice'
+import { Route as AdministracijaTipoviPretplateRouteImport } from './routes/administracija/tipovi-pretplate'
+import { Route as AdministracijaValuteRouteImport } from './routes/administracija/valute'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,6 +42,17 @@ const RezervacijaRoute = RezervacijaRouteImport.update({
   path: '/rezervacija',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdministracijaCenovniciRoute = AdministracijaCenovniciRouteImport.update({
+  id: '/cenovnici',
+  path: '/cenovnici',
+  getParentRoute: () => AdministracijaRouteRoute,
+} as any)
+const AdministracijaKategorijePutnikaRoute =
+  AdministracijaKategorijePutnikaRouteImport.update({
+    id: '/kategorije-putnika',
+    path: '/kategorije-putnika',
+    getParentRoute: () => AdministracijaRouteRoute,
+  } as any)
 const AdministracijaLinijeRoute = AdministracijaLinijeRouteImport.update({
   id: '/linije',
   path: '/linije',
@@ -58,26 +73,45 @@ const AdministracijaStaniceRoute = AdministracijaStaniceRouteImport.update({
   path: '/stanice',
   getParentRoute: () => AdministracijaRouteRoute,
 } as any)
+const AdministracijaTipoviPretplateRoute =
+  AdministracijaTipoviPretplateRouteImport.update({
+    id: '/tipovi-pretplate',
+    path: '/tipovi-pretplate',
+    getParentRoute: () => AdministracijaRouteRoute,
+  } as any)
+const AdministracijaValuteRoute = AdministracijaValuteRouteImport.update({
+  id: '/valute',
+  path: '/valute',
+  getParentRoute: () => AdministracijaRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/administracija': typeof AdministracijaRouteRouteWithChildren
   '/moje-karte': typeof MojeKarteRoute
   '/rezervacija': typeof RezervacijaRoute
+  '/administracija/cenovnici': typeof AdministracijaCenovniciRoute
+  '/administracija/kategorije-putnika': typeof AdministracijaKategorijePutnikaRoute
   '/administracija/linije': typeof AdministracijaLinijeRoute
   '/administracija/polasci': typeof AdministracijaPolasciRoute
   '/administracija/promocije': typeof AdministracijaPromocijeRoute
   '/administracija/stanice': typeof AdministracijaStaniceRoute
+  '/administracija/tipovi-pretplate': typeof AdministracijaTipoviPretplateRoute
+  '/administracija/valute': typeof AdministracijaValuteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/administracija': typeof AdministracijaRouteRouteWithChildren
   '/moje-karte': typeof MojeKarteRoute
   '/rezervacija': typeof RezervacijaRoute
+  '/administracija/cenovnici': typeof AdministracijaCenovniciRoute
+  '/administracija/kategorije-putnika': typeof AdministracijaKategorijePutnikaRoute
   '/administracija/linije': typeof AdministracijaLinijeRoute
   '/administracija/polasci': typeof AdministracijaPolasciRoute
   '/administracija/promocije': typeof AdministracijaPromocijeRoute
   '/administracija/stanice': typeof AdministracijaStaniceRoute
+  '/administracija/tipovi-pretplate': typeof AdministracijaTipoviPretplateRoute
+  '/administracija/valute': typeof AdministracijaValuteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +119,14 @@ export interface FileRoutesById {
   '/administracija': typeof AdministracijaRouteRouteWithChildren
   '/moje-karte': typeof MojeKarteRoute
   '/rezervacija': typeof RezervacijaRoute
+  '/administracija/cenovnici': typeof AdministracijaCenovniciRoute
+  '/administracija/kategorije-putnika': typeof AdministracijaKategorijePutnikaRoute
   '/administracija/linije': typeof AdministracijaLinijeRoute
   '/administracija/polasci': typeof AdministracijaPolasciRoute
   '/administracija/promocije': typeof AdministracijaPromocijeRoute
   '/administracija/stanice': typeof AdministracijaStaniceRoute
+  '/administracija/tipovi-pretplate': typeof AdministracijaTipoviPretplateRoute
+  '/administracija/valute': typeof AdministracijaValuteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,30 +135,42 @@ export interface FileRouteTypes {
     | '/administracija'
     | '/moje-karte'
     | '/rezervacija'
+    | '/administracija/cenovnici'
+    | '/administracija/kategorije-putnika'
     | '/administracija/linije'
     | '/administracija/polasci'
     | '/administracija/promocije'
     | '/administracija/stanice'
+    | '/administracija/tipovi-pretplate'
+    | '/administracija/valute'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/administracija'
     | '/moje-karte'
     | '/rezervacija'
+    | '/administracija/cenovnici'
+    | '/administracija/kategorije-putnika'
     | '/administracija/linije'
     | '/administracija/polasci'
     | '/administracija/promocije'
     | '/administracija/stanice'
+    | '/administracija/tipovi-pretplate'
+    | '/administracija/valute'
   id:
     | '__root__'
     | '/'
     | '/administracija'
     | '/moje-karte'
     | '/rezervacija'
+    | '/administracija/cenovnici'
+    | '/administracija/kategorije-putnika'
     | '/administracija/linije'
     | '/administracija/polasci'
     | '/administracija/promocije'
     | '/administracija/stanice'
+    | '/administracija/tipovi-pretplate'
+    | '/administracija/valute'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -160,6 +210,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RezervacijaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/administracija/cenovnici': {
+      id: '/administracija/cenovnici'
+      path: '/cenovnici'
+      fullPath: '/administracija/cenovnici'
+      preLoaderRoute: typeof AdministracijaCenovniciRouteImport
+      parentRoute: typeof AdministracijaRouteRoute
+    }
+    '/administracija/kategorije-putnika': {
+      id: '/administracija/kategorije-putnika'
+      path: '/kategorije-putnika'
+      fullPath: '/administracija/kategorije-putnika'
+      preLoaderRoute: typeof AdministracijaKategorijePutnikaRouteImport
+      parentRoute: typeof AdministracijaRouteRoute
+    }
     '/administracija/linije': {
       id: '/administracija/linije'
       path: '/linije'
@@ -188,21 +252,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdministracijaStaniceRouteImport
       parentRoute: typeof AdministracijaRouteRoute
     }
+    '/administracija/tipovi-pretplate': {
+      id: '/administracija/tipovi-pretplate'
+      path: '/tipovi-pretplate'
+      fullPath: '/administracija/tipovi-pretplate'
+      preLoaderRoute: typeof AdministracijaTipoviPretplateRouteImport
+      parentRoute: typeof AdministracijaRouteRoute
+    }
+    '/administracija/valute': {
+      id: '/administracija/valute'
+      path: '/valute'
+      fullPath: '/administracija/valute'
+      preLoaderRoute: typeof AdministracijaValuteRouteImport
+      parentRoute: typeof AdministracijaRouteRoute
+    }
   }
 }
 
 interface AdministracijaRouteRouteChildren {
+  AdministracijaCenovniciRoute: typeof AdministracijaCenovniciRoute
+  AdministracijaKategorijePutnikaRoute: typeof AdministracijaKategorijePutnikaRoute
   AdministracijaLinijeRoute: typeof AdministracijaLinijeRoute
   AdministracijaPolasciRoute: typeof AdministracijaPolasciRoute
   AdministracijaPromocijeRoute: typeof AdministracijaPromocijeRoute
   AdministracijaStaniceRoute: typeof AdministracijaStaniceRoute
+  AdministracijaTipoviPretplateRoute: typeof AdministracijaTipoviPretplateRoute
+  AdministracijaValuteRoute: typeof AdministracijaValuteRoute
 }
 
 const AdministracijaRouteRouteChildren: AdministracijaRouteRouteChildren = {
+  AdministracijaCenovniciRoute: AdministracijaCenovniciRoute,
+  AdministracijaKategorijePutnikaRoute: AdministracijaKategorijePutnikaRoute,
   AdministracijaLinijeRoute: AdministracijaLinijeRoute,
   AdministracijaPolasciRoute: AdministracijaPolasciRoute,
   AdministracijaPromocijeRoute: AdministracijaPromocijeRoute,
   AdministracijaStaniceRoute: AdministracijaStaniceRoute,
+  AdministracijaTipoviPretplateRoute: AdministracijaTipoviPretplateRoute,
+  AdministracijaValuteRoute: AdministracijaValuteRoute,
 }
 
 const AdministracijaRouteRouteWithChildren =
