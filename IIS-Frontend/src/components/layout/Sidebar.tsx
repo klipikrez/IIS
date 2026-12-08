@@ -17,6 +17,7 @@ import type { LucideIcon } from 'lucide-react';
 export type AppSection =
   | 'home'
   | 'rezervacija'
+  | 'pretplatneKarte'
   | 'karte'
   | 'stanice'
   | 'linije'
@@ -35,6 +36,7 @@ interface SidebarProps {
 const navigation: { id: AppSection; label: string; icon: LucideIcon }[] = [
   { id: 'home', label: 'Pregled', icon: LayoutDashboard },
   { id: 'rezervacija', label: 'Kupi kartu', icon: Ticket },
+  { id: 'pretplatneKarte', label: 'Kupovina pretplatnih karata', icon: Ticket },
   { id: 'karte', label: 'Moje karte', icon: Ticket },
   { id: 'stanice', label: 'Stanice', icon: MapPinned },
   { id: 'linije', label: 'Linije', icon: Route },

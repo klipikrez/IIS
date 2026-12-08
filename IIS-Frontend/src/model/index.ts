@@ -8,3 +8,4 @@ export * from './KategorijaPutnikaDto';
 export * from './TipPretplateDto';
 export * from './ValutaDto';
 export * from './CenovnikDto';
+export * from './PretplatnaKartaDto';

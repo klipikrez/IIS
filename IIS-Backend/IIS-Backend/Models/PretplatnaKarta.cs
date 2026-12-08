@@ -23,7 +23,11 @@ namespace IIS_Backend.Models
 
         public string Status { get; set; } = "Aktivna";
         //na osnovu emaila vezujemo pretplatnu kartu za korisnika koji je kupio pretplatnu kartu
+        public string ImePutnika { get; set; } = string.Empty;
+        public string PrezimePutnika { get; set; } = string.Empty;
         public string UserEmail { get; set; } = string.Empty;
+
+        public DateTime? DatumRodjenja { get; set; }
         public Linija Linija { get; set; } = null!;
         public int LinijaId { get; set; }
 

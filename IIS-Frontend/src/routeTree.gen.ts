@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdministracijaRouteRouteImport } from './routes/administracija/route'
 import { Route as MojeKarteRouteImport } from './routes/moje-karte'
+import { Route as PretplatneKarteRouteImport } from './routes/pretplatne-karte'
 import { Route as RezervacijaRouteImport } from './routes/rezervacija'
 import { Route as AdministracijaCenovniciRouteImport } from './routes/administracija/cenovnici'
 import { Route as AdministracijaKategorijePutnikaRouteImport } from './routes/administracija/kategorije-putnika'
@@ -35,6 +36,11 @@ const AdministracijaRouteRoute = AdministracijaRouteRouteImport.update({
 const MojeKarteRoute = MojeKarteRouteImport.update({
   id: '/moje-karte',
   path: '/moje-karte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PretplatneKarteRoute = PretplatneKarteRouteImport.update({
+  id: '/pretplatne-karte',
+  path: '/pretplatne-karte',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RezervacijaRoute = RezervacijaRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/administracija': typeof AdministracijaRouteRouteWithChildren
   '/moje-karte': typeof MojeKarteRoute
+  '/pretplatne-karte': typeof PretplatneKarteRoute
   '/rezervacija': typeof RezervacijaRoute
   '/administracija/cenovnici': typeof AdministracijaCenovniciRoute
   '/administracija/kategorije-putnika': typeof AdministracijaKategorijePutnikaRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/administracija': typeof AdministracijaRouteRouteWithChildren
   '/moje-karte': typeof MojeKarteRoute
+  '/pretplatne-karte': typeof PretplatneKarteRoute
   '/rezervacija': typeof RezervacijaRoute
   '/administracija/cenovnici': typeof AdministracijaCenovniciRoute
   '/administracija/kategorije-putnika': typeof AdministracijaKategorijePutnikaRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/administracija': typeof AdministracijaRouteRouteWithChildren
   '/moje-karte': typeof MojeKarteRoute
+  '/pretplatne-karte': typeof PretplatneKarteRoute
   '/rezervacija': typeof RezervacijaRoute
   '/administracija/cenovnici': typeof AdministracijaCenovniciRoute
   '/administracija/kategorije-putnika': typeof AdministracijaKategorijePutnikaRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/'
     | '/administracija'
     | '/moje-karte'
+    | '/pretplatne-karte'
     | '/rezervacija'
     | '/administracija/cenovnici'
     | '/administracija/kategorije-putnika'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/'
     | '/administracija'
     | '/moje-karte'
+    | '/pretplatne-karte'
     | '/rezervacija'
     | '/administracija/cenovnici'
     | '/administracija/kategorije-putnika'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/'
     | '/administracija'
     | '/moje-karte'
+    | '/pretplatne-karte'
     | '/rezervacija'
     | '/administracija/cenovnici'
     | '/administracija/kategorije-putnika'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdministracijaRouteRoute: typeof AdministracijaRouteRouteWithChildren
   MojeKarteRoute: typeof MojeKarteRoute
+  PretplatneKarteRoute: typeof PretplatneKarteRoute
   RezervacijaRoute: typeof RezervacijaRoute
 }
 
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/moje-karte'
       fullPath: '/moje-karte'
       preLoaderRoute: typeof MojeKarteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pretplatne-karte': {
+      id: '/pretplatne-karte'
+      path: '/pretplatne-karte'
+      fullPath: '/pretplatne-karte'
+      preLoaderRoute: typeof PretplatneKarteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rezervacija': {
@@ -298,6 +318,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdministracijaRouteRoute: AdministracijaRouteRouteWithChildren,
   MojeKarteRoute: MojeKarteRoute,
+  PretplatneKarteRoute: PretplatneKarteRoute,
   RezervacijaRoute: RezervacijaRoute,
 }
 export const routeTree = rootRouteImport

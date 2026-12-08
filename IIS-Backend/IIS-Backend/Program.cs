@@ -29,7 +29,12 @@ namespace IIS_Backend
             //builder.Services.AddSwaggerGen();
 
             //background services
+            builder.Services.AddScoped<PretplatnaKartaService>();
+
+            // Background services
             builder.Services.AddHostedService<RezervacijaQueueConsumer>();
+            builder.Services.AddHostedService<PretplatnaKartaQueueConsumer>();
+
 
             //add redis caching
             builder.Services.AddSingleton<IConnectionMultiplexer>(

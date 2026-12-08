@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { CalendarDays, Clock3, Mail, Pencil, Search, Ticket, TrainFront, Users, X } from 'lucide-react';
 import type { MojaKartaDto, UpdateRezervacijaDto } from '../model/RezervacijaDto';
+import type { PretplatnaKartaDto } from '../model/PretplatnaKartaDto';
 
 interface MyTicketsPageProps {
   tickets: MojaKartaDto[];
+  subscriptionTickets: PretplatnaKartaDto[];
   searchedEmail: string;
   loading: boolean;
   error: string;
@@ -15,6 +17,15 @@ const dateTime = (value: string) => new Date(value).toLocaleString('sr-RS', {
   dateStyle: 'medium',
   timeStyle: 'short',
 });
+const date = (value: string) =>
+  new Date(value).toLocaleDateString('sr-RS');
+
+const formatMoney = (value: number, currency: string) =>
+  `${value.toLocaleString('sr-RS', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })} ${currency}`;
+
 const reservationCountLabel = (count: number) => {
   if (count % 10 === 1 && count % 100 !== 11) return 'rezervacija';
   if ([2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100)) return 'rezervacije';
@@ -45,7 +56,15 @@ function canEdit(ticket: MojaKartaDto) {
 }
 
 /** Prikazuje rezervacije i karte pronađene prema email adresi putnika. */
-export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch, onUpdate }: MyTicketsPageProps) {
+export function MyTicketsPage({
+  tickets,
+  subscriptionTickets,
+  searchedEmail,
+  loading,
+  error,
+  onSearch,
+  onUpdate,
+}: MyTicketsPageProps) {
   const [email, setEmail] = useState(searchedEmail);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editForm, setEditForm] = useState({ imePutnika: '', prezimePutnika: '', email: '', mesta: '' });
@@ -53,9 +72,14 @@ export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch
   const [saving, setSaving] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (email.trim()) onSearch(email.trim());
+  event.preventDefault();
+
+  if (email.trim() && !loading && !saving) {
+    setEditingId(null);
+    setEditError('');
+    onSearch(email.trim());
   }
+}
 
   function startEditing(ticket: MojaKartaDto) {
     setEditingId(ticket.id);
@@ -108,7 +132,10 @@ export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch
         <div>
           <span className="eyebrow">PUTOVANJA NA JEDNOM MESTU</span>
           <h1>Moje karte</h1>
-          <p>Unesite email adresu koju ste naveli prilikom rezervacije da biste pronašli svoje karte.</p>
+          <p>
+  Unesite email adresu koju ste koristili prilikom
+  rezervacije ili kupovine pretplatne karte.
+          </p>
         </div>
         <div className="page-intro-icon"><Ticket size={28} /></div>
       </div>
@@ -127,22 +154,52 @@ export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch
               required
             />
           </div>
-          <button className="button button-primary" type="submit" disabled={loading}>
+          <button className="button button-primary" type="submit" disabled={loading || saving}>
             <Search size={17} /> {loading ? 'Pretraga…' : 'Pronađi karte'}
           </button>
         </div>
         {error && <p className="ticket-search-error" role="alert">{error}</p>}
       </form>
 
-      {searchedEmail && !loading && !error && (
-        <div className="ticket-results-heading">
-          <div>
-            <h2>Pronađene rezervacije</h2>
-            <p>Rezultati za {searchedEmail}</p>
+                {searchedEmail && !loading && (
+            <div className="ticket-results-heading">
+              <div>
+                <h2>Pronađene karte</h2>
+                <p>Rezultati za {searchedEmail}</p>
+              </div>
+
+              <span className="ticket-count">
+                Ukupno: {tickets.length + subscriptionTickets.length}
+              </span>
+            </div>
+          )}
+
+        {searchedEmail &&
+          !loading &&
+          !error &&
+          tickets.length === 0 &&
+          subscriptionTickets.length === 0 && (
+            <div className="empty-state panel">
+              <Ticket size={30} />
+              <h3>Nema pronađenih karata</h3>
+              <p>
+                Za unetu email adresu nismo pronašli
+                obične ni pretplatne karte.
+              </p>
+            </div>
+        )}
+
+        {searchedEmail && !loading && (
+          <div className="ticket-results-heading">
+            <div>
+              <h2>Obične karte</h2>
+            </div>
+
+            <span className="ticket-count">
+              {tickets.length} {reservationCountLabel(tickets.length)}
+            </span>
           </div>
-          <span className="ticket-count">{tickets.length} {reservationCountLabel(tickets.length)}</span>
-        </div>
-      )}
+        )}
 
       {searchedEmail && !loading && !error && tickets.length === 0 && (
         <div className="empty-state panel">
@@ -226,6 +283,136 @@ export function MyTicketsPage({ tickets, searchedEmail, loading, error, onSearch
                 </div>
               </form>
             )}
+          </article>
+        ))}
+      </div>
+       {searchedEmail && !loading && !error && tickets.length === 0 &&
+        subscriptionTickets.length > 0 && (
+          <div className="empty-state panel">
+            <Ticket size={24} />
+            <p>Nema pronađenih običnih karata.</p>
+          </div>
+      )}
+
+      {/* PRETPLATNE KARTE */}
+
+      {searchedEmail && !loading && (
+        <div className="ticket-results-heading">
+          <div>
+            <h2>Pretplatne karte</h2>
+          </div>
+
+          <span className="ticket-count">
+            Ukupno: {subscriptionTickets.length}
+          </span>
+        </div>
+      )}
+
+      {searchedEmail && !loading && !error &&
+        subscriptionTickets.length === 0 && tickets.length > 0 && (
+          <div className="empty-state panel">
+            <Ticket size={24} />
+            <p>Nema pronađenih pretplatnih karata.</p>
+          </div>
+      )}
+
+      <div className="ticket-list">
+        {subscriptionTickets.map((ticket) => (
+          <article
+            className="travel-ticket panel"
+            key={ticket.id}
+          >
+            <div className="travel-ticket-main">
+
+              <div className="travel-ticket-topline">
+                <span className="ticket-code">
+                  <Ticket size={15} />
+                  Pretplatna karta #{ticket.id}
+                </span>
+
+                <span className={statusClass(ticket.status)}>
+                  {ticket.status}
+                </span>
+              </div>
+
+              <div className="ticket-route">
+
+                <div className="ticket-station-time">
+                  <strong>{ticket.linijaNaziv}</strong>
+                  <span>{ticket.vrstaLinijeNaziv}</span>
+                </div>
+
+                <div className="ticket-route-line">
+                  <span />
+                  <TrainFront size={20} />
+                  <span />
+                </div>
+
+                <div className="ticket-station-time ticket-station-time--end">
+                  <strong>{ticket.trajanjeDana} dana</strong>
+                  <span>{ticket.tipPretplateNaziv}</span>
+                </div>
+
+              </div>
+
+              <div className="ticket-details">
+
+                <span>
+                  <CalendarDays size={15} />
+                  Važi od: {date(ticket.datumPocetka)}
+                </span>
+
+                <span>
+                  <CalendarDays size={15} />
+                  Datum isteka: {date(ticket.datumIsteka)}
+                </span>
+
+                <span>
+                  <Clock3 size={15} />
+                  Kupljena: {dateTime(ticket.datumKupovine)}
+                </span>
+
+              </div>
+            </div>
+
+            <div className="travel-ticket-aside">
+
+              <div className="ticket-passenger">
+                <small>PUTNIK</small>
+
+                <strong>
+                  {ticket.imePutnika} {ticket.prezimePutnika}
+                </strong>
+              </div>
+
+              <div className="ticket-seats">
+                <small>KATEGORIJA PUTNIKA</small>
+
+                <strong>
+                  {ticket.kategorijaPutnikaNaziv}
+                </strong>
+              </div>
+
+              <div className="ticket-seats">
+                <small>TIP PRETPLATE</small>
+
+                <strong>
+                  {ticket.tipPretplateNaziv}
+                </strong>
+              </div>
+
+              <div className="ticket-price">
+                <small>UKUPNA CENA</small>
+
+                <strong>
+                  {formatMoney(
+                    ticket.ukupnaCena,
+                    ticket.valutaOznaka
+                  )}
+                </strong>
+              </div>
+
+            </div>
           </article>
         ))}
       </div>

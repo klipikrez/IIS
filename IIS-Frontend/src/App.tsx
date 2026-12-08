@@ -48,12 +48,15 @@ import { LinesPage } from './pages/LinesPage';
 import { DeparturesPage } from './pages/DeparturesPage';
 import { PromotionsPage } from './pages/PromotionsPage';
 import { ReservationPage } from './pages/ReservationPage';
+import { SubscriptionPurchasePage } from './pages/SubscriptionPurchasePage';
 import { MyTicketsPage } from './pages/MyTicketsPage';
 import { KategorijePutnikaPage } from './pages/KategorijePutnikaPage';
 import { TipoviPretplatePage } from './pages/TipoviPretplatePage';
 import { ValutePage } from './pages/ValutePage';
 import { CenovniciPage } from './pages/CenovniciPage';
 import type { MojaKartaDto, UpdateRezervacijaDto } from './model/RezervacijaDto';
+import type { PretplatnaKartaDto } from './model/PretplatnaKartaDto';
+import { pretplatnaKartaService } from './api/pretplatnaKartaService';
 
 interface AppProps {
   initialSection?: AppSection;
@@ -62,12 +65,12 @@ interface AppProps {
 const ROUTES: Record<AppSection, string> = {
   home: '/',
   rezervacija: '/rezervacija',
+  pretplatneKarte: '/pretplatne-karte',
   karte: '/moje-karte',
   stanice: '/administracija/stanice',
   linije: '/administracija/linije',
   polasci: '/administracija/polasci',
   promocije: '/administracija/promocije',
-  
   kategorijePutnika: '/administracija/kategorije-putnika',
   tipoviPretplate: '/administracija/tipovi-pretplate',
   valute: '/administracija/valute',
@@ -77,6 +80,7 @@ const ROUTES: Record<AppSection, string> = {
 const SECTION_TITLES: Record<AppSection, string> = {
   home: 'Pregled',
   rezervacija: 'Kupi kartu',
+  pretplatneKarte: 'Kupovina pretplatnih karata',
   karte: 'Moje karte',
   stanice: 'Stanice',
   linije: 'Linije',
@@ -194,6 +198,8 @@ export default function App({ initialSection = 'home' }: AppProps) {
   const pricingRequestId = useRef(0);
   const [reservation, setReservation] = useState<RezervacijaPotvrdaDto | null>(null);
   const [myTickets, setMyTickets] = useState<MojaKartaDto[]>([]);
+  const [mySubscriptionTickets, setMySubscriptionTickets] = useState<PretplatnaKartaDto[]>([]);
+  const ticketsRequestId = useRef(0);
   const [ticketsEmail, setTicketsEmail] = useState('');
   const [ticketsLoading, setTicketsLoading] = useState(false);
   const [ticketsError, setTicketsError] = useState('');
@@ -613,25 +619,50 @@ case 'cenovnik': {
     }
   }
 
-  /** Učitava rezervaciju pronađenu prema unetoj email adresi. */
+  /** Paralelno pretražuje obične i pretplatne karte. */
   async function searchMyTickets(email: string) {
+    const requestId = ++ticketsRequestId.current;
+    const normalizedEmail = email.trim().toLowerCase();
     setTicketsLoading(true);
     setTicketsError('');
     setMyTickets([]);
-    setTicketsEmail(email);
+    setMySubscriptionTickets([]);
+    setTicketsEmail(normalizedEmail);
+
     try {
-      const results = await rezervacijaService.getByEmail(email);
-      setMyTickets(results);
-    } catch (requestError) {
-      setTicketsError(getErrorMessage(requestError, 'Pretraga karata nije uspela.'));
+      const [regular, subscription] = await Promise.allSettled([
+        rezervacijaService.getByEmail(normalizedEmail),
+        pretplatnaKartaService.getByEmail(normalizedEmail),
+      ]);
+
+      if (requestId !== ticketsRequestId.current) return;
+
+      const errors: string[] = [];
+      if (regular.status === 'fulfilled') {
+        setMyTickets(regular.value);
+      } else {
+        errors.push('Obične karte: ' + getErrorMessage(regular.reason, 'Učitavanje nije uspelo.'));
+      }
+      if (subscription.status === 'fulfilled') {
+        setMySubscriptionTickets(subscription.value);
+      } else {
+        errors.push('Pretplatne karte: ' + getErrorMessage(subscription.reason, 'Učitavanje nije uspelo.'));
+      }
+      setTicketsError(errors.join(' '));
     } finally {
-      setTicketsLoading(false);
+      if (requestId === ticketsRequestId.current) setTicketsLoading(false);
     }
   }
 
   /** Čuva izmenjene podatke i osvežava prikaz karte. */
   async function updateMyTicket(id: number, data: UpdateRezervacijaDto) {
+    const requestId = ticketsRequestId.current;
     const updated = await rezervacijaService.update(id, data);
+    if (requestId !== ticketsRequestId.current) return;
+    if (data.email.trim().toLowerCase() !== ticketsEmail.trim().toLowerCase()) {
+      await searchMyTickets(data.email);
+      return;
+    }
     setMyTickets((current) => current.map((ticket) => ticket.id === id
       ? {
         ...ticket,
@@ -643,7 +674,7 @@ case 'cenovnik': {
         mesta: data.mestoIds.join(', '),
       }
       : ticket));
-    setTicketsEmail(data.email);
+    setTicketsEmail(data.email.trim().toLowerCase());
   }
 
   function resetReservation() {
@@ -773,10 +804,19 @@ case 'cenovnik': {
               onDelete={(id) => void deleteEntity('cenovnik', id)}
             />
           )}
+          {section === 'pretplatneKarte' && (
+            <SubscriptionPurchasePage
+              lines={lines}
+              lineTypes={lineTypes}
+              kategorije={kategorijePutnika}
+              tipoviPretplate={tipoviPretplate}
+            />
+          )}
 
           {section === 'karte' && (
             <MyTicketsPage
               tickets={myTickets}
+              subscriptionTickets={mySubscriptionTickets}
               searchedEmail={ticketsEmail}
               loading={ticketsLoading}
               error={ticketsError}

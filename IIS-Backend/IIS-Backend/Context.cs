@@ -283,6 +283,20 @@ namespace IIS_Backend
 
                 e.HasKey(x => x.Id);
 
+                e.Property(x => x.ImePutnika)
+                    .HasMaxLength(100)
+                    .IsRequired();
+
+                e.Property(x => x.PrezimePutnika)
+                    .HasMaxLength(100)
+                    .IsRequired();
+
+                e.Property(x => x.UserEmail)
+                    .HasMaxLength(254)
+                    .IsRequired();
+                e.Property(x => x.DatumRodjenja)
+                    .HasColumnType("date")
+                    .IsRequired(false);
                 //e.Property(x => x.BrojKarte)
                 //    .HasMaxLength(40)
                 //    .IsUnicode(false)

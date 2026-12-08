@@ -140,11 +140,24 @@ namespace IIS_Backend.Migrations
                     b.Property<DateTime>("DatumPocetka")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DatumRodjenja")
+                        .HasColumnType("date");
+
+                    b.Property<string>("ImePutnika")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<int>("KategorijaPutnikaId")
                         .HasColumnType("int");
 
                     b.Property<int>("LinijaId")
                         .HasColumnType("int");
+
+                    b.Property<string>("PrezimePutnika")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -162,7 +175,8 @@ namespace IIS_Backend.Migrations
 
                     b.Property<string>("UserEmail")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
 
                     b.HasKey("Id");
 
