@@ -1,0 +1,6 @@
+@IIS_A2_Backend_HostAddress = http://localhost:5222
+
+GET {{IIS_A2_Backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

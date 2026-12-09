@@ -1,4 +1,5 @@
 ﻿using IIS_Backend.DTOs;
+using IIS_Backend.Events;
 using IIS_Backend.Services;
 using StackExchange.Redis;
 using System.Text.Json;
@@ -19,6 +20,8 @@ namespace IIS_API.HostedServices
 
         private readonly ISubscriber _subscriber;
 
+        private readonly IDatabase _redisDatabase;
+
         public PretplatnaKartaQueueConsumer(
             IConnectionMultiplexer connectionMultiplexer,
             IServiceScopeFactory serviceScopeFactory,
@@ -27,6 +30,7 @@ namespace IIS_API.HostedServices
             _serviceScopeFactory = serviceScopeFactory;
             _logger = logger;
             _subscriber = connectionMultiplexer.GetSubscriber();
+            _redisDatabase = connectionMultiplexer.GetDatabase();
         }
 
         protected override async Task ExecuteAsync(
@@ -114,6 +118,8 @@ namespace IIS_API.HostedServices
                         "ID karte: {KartaId}, RequestId: {RequestId}",
                         rezultat.Karta.Id,
                         zahtev.RequestId);
+
+                    await ObjaviDogadjajAsync(rezultat.Karta);
                 }
                 else
                 {
@@ -170,6 +176,64 @@ namespace IIS_API.HostedServices
                     ex,
                     "Greška prilikom slanja rezultata zahteva {RequestId}",
                     zahtev.RequestId);
+            }
+        }
+        private async Task ObjaviDogadjajAsync(
+    PretplatnaKartaDTO karta)
+        {
+            try
+            {
+                var eventData = new PretplatnaKartaCreatedEventData
+                {
+                    PretplatnaKartaId = karta.Id,
+
+                    DatumKupovine = karta.DatumKupovine,
+                    DatumPocetka = karta.DatumPocetka,
+                    DatumIsteka = karta.DatumIsteka,
+
+                    LinijaId = karta.LinijaId,
+                    TipPretplateId = karta.TipPretplateId,
+                    KategorijaPutnikaId = karta.KategorijaPutnikaId,
+
+                    TrajanjeDana = karta.TrajanjeDana,
+
+                    UkupnaCena = karta.UkupnaCena,
+                    ValutaOznaka = karta.ValutaOznaka,
+
+                    Status = karta.Status
+                };
+
+                var createdEvent = new PretplatnaKartaEvent
+                {
+                    EventType =
+                        PretplatnaKartaEvent.PretplatnaKartaCreatedEventType,
+
+                    EventDate = DateTime.Now,
+
+                    Data = JsonSerializer.Serialize(eventData)
+                };
+
+                var streamId = await _redisDatabase.StreamAddAsync(
+                    PretplatnaKartaEvent.StreamName,
+                    new NameValueEntry[]
+                    {
+                new NameValueEntry(
+                    "event",
+                    JsonSerializer.Serialize(createdEvent))
+                    });
+
+                _logger.LogInformation(
+                    "Dogadjaj PretplatnaKartaCreated za kartu {KartaId} " +
+                    "upisan u Redis Stream. StreamId: {StreamId}",
+                    karta.Id,
+                    streamId);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "Greska prilikom slanja dogadjaja za kartu {KartaId}",
+                    karta.Id);
             }
         }
     }
