@@ -61,6 +61,18 @@
   gap: 24px;
 }
 
+.daily-report {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.daily-report-title {
+  margin: 0;
+  font-size: 22px;
+  color: #0f172a;
+}
+
 .report-header {
   display: flex;
   align-items: center;

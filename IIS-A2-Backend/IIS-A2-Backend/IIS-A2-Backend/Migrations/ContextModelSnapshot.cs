@@ -22,6 +22,54 @@ namespace IIS_A2_Backend.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("IIS_A2_Backend.Models.KreiranaRezervacija", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DatumEvidentiranja")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSDATETIME()");
+
+                    b.Property<DateTime>("DatumKreiranja")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EmailPutnika")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PolazakId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RezervacijaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal?>("UkupnaCena")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DatumKreiranja");
+
+                    b.HasIndex("RezervacijaId")
+                        .IsUnique();
+
+                    b.ToTable("KreiranaRezervacija", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_KreiranaRezervacija_UkupnaCena", "[UkupnaCena] IS NULL OR [UkupnaCena] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("IIS_A2_Backend.Models.ProdataPretplatnaKarta", b =>
                 {
                     b.Property<int>("Id")

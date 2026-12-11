@@ -17,9 +17,12 @@ namespace IIS_API.Domain.Events
 
     public class RezervacijaCreatedEventData
     {
-        public long RezervacijaID { get; set; }
-        public string ImePutnika { get; set; }
-        public DateTime CreatedAt { get; set; }
+        public int RezervacijaId { get; set; }
+        public DateTime DatumKreiranja { get; set; }
+        public string EmailPutnika { get; set; }
+        public decimal? UkupnaCena { get; set; }
+        public string Status { get; set; } = string.Empty;
+        public int PolazakId { get; set; }
     }
 
     public class RezervacijaCancelledEventData

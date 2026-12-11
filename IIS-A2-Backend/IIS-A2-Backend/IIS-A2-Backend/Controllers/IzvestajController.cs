@@ -1,4 +1,4 @@
-﻿using IIS_A2_Backend.DTOs;
+using IIS_A2_Backend.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,41 +21,61 @@ namespace IIS_A2_Backend.Controllers
             [FromQuery] DateTime? datumOd,
             [FromQuery] DateTime? datumDo)
         {
-            if (datumOd.HasValue &&
-                datumDo.HasValue &&
+            if (datumOd.HasValue && datumDo.HasValue &&
                 datumOd.Value.Date > datumDo.Value.Date)
             {
-                return BadRequest(new
-                {
-                    message = "Početni datum ne može biti posle krajnjeg datuma."
-                });
+                return BadRequest(new { message = "Početni datum ne može biti posle krajnjeg datuma." });
             }
 
-            var query = _context.ProdatePretplatneKarte
-                .AsNoTracking()
-                .AsQueryable();
+            var query = _context.ProdatePretplatneKarte.AsNoTracking().AsQueryable();
 
-            // Filtriranje od izabranog datuma
             if (datumOd.HasValue)
-            {
-                query = query.Where(x =>
-                    x.DatumKupovine.Date >= datumOd.Value.Date);
-            }
+                query = query.Where(x => x.DatumKupovine.Date >= datumOd.Value.Date);
 
-            // Filtriranje do izabranog datuma
             if (datumDo.HasValue)
-            {
-                query = query.Where(x =>
-                    x.DatumKupovine.Date <= datumDo.Value.Date);
-            }
+                query = query.Where(x => x.DatumKupovine.Date <= datumDo.Value.Date);
 
-            // Grupisanje prodatih karata po danima
             var rezultat = await query
                 .GroupBy(x => x.DatumKupovine.Date)
                 .Select(g => new ProdajaPretplatnihKarataPoDanimaDTO
                 {
                     Datum = g.Key,
                     BrojProdatihKarata = g.Count()
+                })
+                .OrderBy(x => x.Datum)
+                .ToListAsync();
+
+            return Ok(rezultat);
+        }
+
+        // GET: api/Izvestaj/rezervacije-po-danima
+        [HttpGet("rezervacije-po-danima")]
+        public async Task<IActionResult> GetRezervacijePoDanima(
+            [FromQuery] DateTime? datumOd,
+            [FromQuery] DateTime? datumDo)
+        {
+            if (datumOd.HasValue && datumDo.HasValue &&
+                datumOd.Value.Date > datumDo.Value.Date)
+            {
+                return BadRequest(new { message = "Početni datum ne može biti posle krajnjeg datuma." });
+            }
+
+            var query = _context.KreiraneRezervacije
+                .AsNoTracking()
+                .AsQueryable();
+
+            if (datumOd.HasValue)
+                query = query.Where(x => x.DatumKreiranja.Date >= datumOd.Value.Date);
+
+            if (datumDo.HasValue)
+                query = query.Where(x => x.DatumKreiranja.Date <= datumDo.Value.Date);
+
+            var rezultat = await query
+                .GroupBy(x => x.DatumKreiranja.Date)
+                .Select(g => new RezervacijePoDanimaDTO
+                {
+                    Datum = g.Key,
+                    BrojRezervacija = g.Count()
                 })
                 .OrderBy(x => x.Datum)
                 .ToListAsync();

@@ -264,9 +264,13 @@ namespace IIS_API.HostedServices
                 EventType = RezervacijaEvent.RezervacijaCreatedEventType,
                 Data = JsonSerializer.Serialize(new RezervacijaCreatedEventData
                 {
-                    RezervacijaID = reservation.Id,
-                    ImePutnika = reservation.ImePutnika,
-                    CreatedAt = reservation.DatumKreiranja
+                    RezervacijaId = reservation.Id,
+                    DatumKreiranja = reservation.DatumKreiranja,
+                    EmailPutnika = reservation.Email,
+                    UkupnaCena = reservation.UkupnaCena,
+                    Status = reservation.Status,
+                    PolazakId = reservation.PolazakId
+
                 })
             };
             var serializedEvent = JsonSerializer.Serialize(createdEvent);

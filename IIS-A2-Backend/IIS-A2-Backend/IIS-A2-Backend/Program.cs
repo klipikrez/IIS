@@ -11,40 +11,34 @@ namespace IIS_A2_Backend
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Povezivanje sa A2 bazom podataka
             builder.Services.AddDbContext<Context>(options =>
                 options.UseSqlServer(
-                    builder.Configuration.GetConnectionString(
-                        "DefaultConnection")));
+                    builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            // Povezivanje sa Redisom
             builder.Services.AddSingleton<IConnectionMultiplexer>(
                 _ => ConnectionMultiplexer.Connect(
-                    builder.Configuration.GetConnectionString(
-                        "RedisConnection")!)
+                    builder.Configuration.GetConnectionString("RedisConnection")!)
             );
 
-            // Controllers i OpenAPI
             builder.Services.AddControllers();
             builder.Services.AddOpenApi();
             builder.Services.AddEndpointsApiExplorer();
 
-            // CORS - komunikacija sa A2 frontendom
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("AllowFrontend", policy =>
                 {
-                    policy
-                        .WithOrigins("http://localhost:5174")
+                    policy.WithOrigins("http://localhost:5174")
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });
             });
+
             builder.Services.AddHostedService<PretplatnaKartaEventConsumer>();
+            builder.Services.AddHostedService<RezervacijaEventConsumer>();
 
             var app = builder.Build();
 
-            // OpenAPI i Scalar
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
@@ -52,13 +46,9 @@ namespace IIS_A2_Backend
             }
 
             app.UseHttpsRedirection();
-
             app.UseCors("AllowFrontend");
-
             app.UseAuthorization();
-
             app.MapControllers();
-
             app.Run();
         }
     }
