@@ -24,6 +24,7 @@ interface ReservationPageProps {
   onSearch: (criteria: { from: string; to: string; date: string }) => void;
   onSelectDeparture: (departure: PolazakDto | null) => void;
   onCreateReservation: (data: CreateRezervacijaDto) => void;
+  onCheckReservation: (code: string) => void;
   onNewSearch: () => void;
 }
 
@@ -33,7 +34,7 @@ const formatMoney = (value: number, currency: string) =>
   `${value.toLocaleString('sr-RS', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
 
 /** Kompletan korisnički tok pretrage polazaka i rezervacije. */
-export function ReservationPage({ stations, promotions, results, selectedDeparture, pricing, pricingLoading, reservation, busy, onSearch, onSelectDeparture, onCreateReservation, onNewSearch }: ReservationPageProps) {
+export function ReservationPage({ stations, promotions, results, selectedDeparture, pricing, pricingLoading, reservation, busy, onSearch, onSelectDeparture, onCreateReservation, onCheckReservation, onNewSearch }: ReservationPageProps) {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [travelDate, setTravelDate] = useState(new Date().toISOString().slice(0, 10));
@@ -217,16 +218,25 @@ export function ReservationPage({ stations, promotions, results, selectedDepartu
       {reservation && (
         <section className="confirmation">
           <div className="confirm-icon"><CheckCircle2 size={30} /></div>
-          <span className="eyebrow">REZERVACIJA JE KREIRANA</span>
-          <h2>Vaše mesto vas čeka!</h2>
-          <p>Vaša rezervacija je uspešno kreirana.</p>
+          <span className="eyebrow">KOD REZERVACIJE: {reservation.kodRezervacije}</span>
+          <h2>{reservation.status === 'U obradi' ? 'Zahtev je u obradi' : reservation.status === 'Aktivna' ? 'Rezervacija potvrđena' : 'Rezervacija odbijena'}</h2>
+          <p>{reservation.status === 'U obradi'
+            ? 'Proverite ishod obrade pomoću koda rezervacije.'
+            : reservation.status === 'Aktivna'
+              ? 'Vaša rezervacija je uspešno potvrđena.'
+              : 'Rezervacija nije mogla biti potvrđena.'}</p>
           <div className="confirm-details">
             <div><small>Putnik</small><b>{reservation.imePutnika} {reservation.prezimePutnika}</b></div>
-            <div><small>Broj putnika</small><b>{reservation.mestoIds.length}</b></div>
-            <div><small>ID-jevi mesta</small><b>{reservation.mestoIds.join(', ')}</b></div>
-            <div><small>Ukupna cena</small><b>{formatMoney(reservation.ukupnaCena, reservation.valutaOznaka)}</b></div>
-            {reservation.nazivPromocije && <div><small>Iskorišćen popust ({reservation.procenatPopusta}%)</small><b>{reservation.nazivPromocije}</b></div>}
+            <div><small>Broj putnika</small><b>{reservation.brojPutnika ?? reservation.mestoIds.length}</b></div>
+            <div><small>ID-jevi mesta</small><b>{reservation.mesta ?? reservation.mestoIds.join(', ')}</b></div>
+            {reservation.ukupnaCena != null && reservation.valutaOznaka && (
+              <div><small>Ukupna cena</small><b>{formatMoney(reservation.ukupnaCena, reservation.valutaOznaka)}</b></div>
+            )}
+            {reservation.nazivPromocije && <div><small>Iskorišćen popust ({reservation.procenatPopusta ?? 0}%)</small><b>{reservation.nazivPromocije}</b></div>}
           </div>
+          <button className="outline-btn" disabled={busy} onClick={() => onCheckReservation(reservation.kodRezervacije)}>
+            {busy ? 'Provera…' : 'Proveri ishod'}
+          </button>
           <button className="outline-btn" onClick={clearAndRestart}>Nova pretraga</button>
         </section>
       )}

@@ -19,6 +19,7 @@ import type {
   PromocijaDto,
   RezervacijaCenaDto,
   RezervacijaPotvrdaDto,
+  RezervacijaReadDto,
   StanicaDto,
   VrstaLinijeDto,
   KategorijaPutnikaDto,
@@ -420,7 +421,7 @@ case 'cenovnik': {
             vremePolaska: new Date(departureForm.vremePolaska).toISOString(),
             vremeDolaska: new Date(departureForm.vremeDolaska).toISOString(),
           };
-          if (editingId) await polazakService.update(editingId, payload);
+          if (editingId) await polazakService.update(editingId, { ...payload, id: editingId });
           else await polazakService.create(payload);
           break;
         }
@@ -608,12 +609,27 @@ case 'cenovnik': {
     setBusy(true);
     setError('');
     try {
-      const quote = await rezervacijaService.create(data);
-      setReservation({ ...data, ...quote });
+      const accepted = await rezervacijaService.create(data);
+      setReservation({ ...data, ...accepted });
       setSelectedDeparture(null);
       setReservationPricing(null);
     } catch (reservationError) {
       setError(getErrorMessage(reservationError, 'Rezervacija nije uspela.'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function checkReservation(code: string) {
+    setBusy(true);
+    setError('');
+    try {
+      const result: RezervacijaReadDto = await rezervacijaService.getByCode(code);
+      setReservation((current) => current?.kodRezervacije === code
+        ? { ...current, ...result }
+        : current);
+    } catch (reservationError) {
+      setError(getErrorMessage(reservationError, 'Ishod rezervacije nije moguće učitati.'));
     } finally {
       setBusy(false);
     }
@@ -838,6 +854,7 @@ case 'cenovnik': {
               onSearch={(criteria) => void searchDepartures(criteria)}
               onSelectDeparture={(departure) => void selectDeparture(departure)}
               onCreateReservation={(data) => void createReservation(data)}
+              onCheckReservation={(code) => void checkReservation(code)}
               onNewSearch={resetReservation}
             />
           )}

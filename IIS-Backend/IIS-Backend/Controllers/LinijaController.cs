@@ -126,7 +126,7 @@ public class LinijaController : ControllerBase
 
     private async Task<string?> Validate(LinijaDTO dto)
     {
-        if (!ValidStatus(dto.Status)) return "Neispravan status.";
+        //if (!ValidStatus(dto.Status)) return "Neispravan status.";
         if (dto.PolaznaStanicaId == dto.DolaznaStanicaId)
             return "Polazna i dolazna stanica moraju biti različite.";
         if (dto.RokIzmene < 0) return "Rok izmene ne može biti negativan.";

@@ -246,13 +246,10 @@ export function MyTicketsPage({
                 <small>MESTA</small>
                 <strong>{seatsLabel(ticket.mesta)}</strong>
               </div>
-              {ticket.ukupnaCena != null && (
-                <div className="ticket-price">
-                  <small>UKUPNA CENA</small>
-                  <strong>{ticket.ukupnaCena.toLocaleString('sr-RS')} {ticket.valutaOznaka ?? ''}</strong>
-                  {ticket.nazivPromocije && <span className="ticket-discount">Popust: {ticket.nazivPromocije}</span>}
-                </div>
-              )}
+              <div className="ticket-price">
+                <small>CENA PO ODRASLOJ OSOBI</small>
+                <strong>{ticket.cenaZaPrikaz.toLocaleString('sr-RS')} {ticket.valutaZaPrikaz}</strong>
+              </div>
               {canEdit(ticket) && (
                 <button className="outline-btn ticket-edit-button" type="button" onClick={() => startEditing(ticket)}>
                   <Pencil size={15} /> Izmeni rezervaciju

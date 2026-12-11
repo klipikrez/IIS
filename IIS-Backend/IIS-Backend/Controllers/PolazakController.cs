@@ -17,13 +17,19 @@ public class PolazakController : ControllerBase
     // Naziv "Regionalna" mora odgovarati zapisu u sifarniku VrstaLinije.
     [HttpGet("search")]
     public async Task<IActionResult> Search(
-        [FromQuery] int? polaznaStanicaId,
-        [FromQuery] int? dolaznaStanicaId,
-        [FromQuery] DateTime? datum,
-        [FromQuery] DateTime? odVremena)
+    [FromQuery] int? polaznaStanicaId,
+    [FromQuery] int? dolaznaStanicaId,
+    [FromQuery] DateTime? datum,
+    [FromQuery] DateTime? odVremena)
     {
         try
         {
+            // ID kategorije odraslog putnika
+            var odrasliKategorijaId = await _context.KategorijePutnika
+                .Where(k => k.Naziv == "Odrasli")
+                .Select(k => k.Id)
+                .FirstOrDefaultAsync();
+
             var q = _context.Polasci.AsNoTracking()
                 .Include(p => p.Linija)
                 .Where(p => p.Status == "Aktivan" &&
@@ -33,17 +39,24 @@ public class PolazakController : ControllerBase
 
             if (polaznaStanicaId.HasValue)
                 q = q.Where(p => p.Linija.PolaznaStanicaId == polaznaStanicaId.Value);
+
             if (dolaznaStanicaId.HasValue)
                 q = q.Where(p => p.Linija.DolaznaStanicaId == dolaznaStanicaId.Value);
+
             if (datum.HasValue)
             {
                 var start = datum.Value.Date;
                 var end = start.AddDays(1);
-                q = q.Where(p => p.VremePolaska >= start && p.VremePolaska < end);
-            }
-            if (odVremena.HasValue) q = q.Where(p => p.VremePolaska >= odVremena.Value);
 
-            var data = await q.OrderBy(p => p.VremePolaska)
+                q = q.Where(p => p.VremePolaska >= start &&
+                                 p.VremePolaska < end);
+            }
+
+            if (odVremena.HasValue)
+                q = q.Where(p => p.VremePolaska >= odVremena.Value);
+
+            var data = await q
+                .OrderBy(p => p.VremePolaska)
                 .Select(p => new
                 {
                     p.Id,
@@ -54,10 +67,17 @@ public class PolazakController : ControllerBase
                     NazivLinije = p.Linija.Naziv,
                     p.Linija.PolaznaStanicaId,
                     p.Linija.DolaznaStanicaId,
-                    p.Linija.Cena
-                }).ToListAsync();
-            return Ok(data);
 
+                    Cena = _context.Cenovnici
+                        .Where(c => c.LinijaId == p.LinijaId &&
+                                    c.KategorijaPutnikaId == odrasliKategorijaId &&
+                                    c.Status == "Aktivan")
+                        .Select(c => (float?)c.Cena)
+                        .FirstOrDefault() ?? p.Linija.Cena
+                })
+                .ToListAsync();
+
+            return Ok(data);
         }
         catch (Exception)
         {
@@ -190,8 +210,8 @@ public class PolazakController : ControllerBase
         var line = await _context.Linije.Include(l => l.VrstaLinije)
             .FirstOrDefaultAsync(l => l.Id == dto.LinijaId);
         if (line is null) return "Linija ne postoji.";
-        if (line.VrstaLinije.Naziv != "Regionalna")
-            return "Polazak u ovom delu sistema mora pripadati regionalnoj liniji.";
+        /*if (line.VrstaLinije.Naziv != "Regionalna")
+            return "Polazak u ovom delu sistema mora pripadati regionalnoj liniji.";*/
         return null;
     }
 

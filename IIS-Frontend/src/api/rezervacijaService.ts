@@ -4,6 +4,7 @@ import type {
   MojaKartaDto,
   RezervacijaCenaDto,
   RezervacijaKreiranaDto,
+  RezervacijaReadDto,
   UpdateRezervacijaDto,
 } from '../model/RezervacijaDto';
 
@@ -12,21 +13,24 @@ export const rezervacijaService = {
   getPrices: (polazakId: number) =>
     request<RezervacijaCenaDto>(`/api/Rezervacija/${polazakId}/cene`),
 
-  /** Kreira rezervaciju uz cenu i popust koje backend ponovo proverava. */
+  /** Šalje zahtev na obradu i vraća kod za kasnije čitanje statusa. */
   create: (data: CreateRezervacijaDto) =>
     request<RezervacijaKreiranaDto>('/api/Rezervacija', 'POST', data),
+
+  /** Čita status i ishod rezervacije preko njenog koda. */
+  getByCode: (code: string) =>
+    request<RezervacijaReadDto>(`/api/Rezervacija/kod/${encodeURIComponent(code)}`),
 
   /** Menja podatke putnika i mesta dok je rezervacija još u obradi. */
   update: (id: number, data: UpdateRezervacijaDto) =>
     request<{ ukupnaCena: number | null }>(`/api/Rezervacija/${id}`, 'PUT', data),
 
-  /** Backend trenutno vraća jednu rezervaciju; 404 znači da nema rezultata. */
+  /** Vraća sve rezervacije korisnika; 404 se tretira kao prazan rezultat. */
   getByEmail: async (email: string): Promise<MojaKartaDto[]> => {
     try {
-      const reservation = await request<MojaKartaDto>(
+      return await request<MojaKartaDto[]>(
         `/api/Rezervacija/${encodeURIComponent(email.trim().toLowerCase())}`,
       );
-      return [reservation];
     } catch (error) {
       if (error instanceof ApiError && error.status === 404) return [];
       throw error;

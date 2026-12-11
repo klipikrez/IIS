@@ -31,10 +31,8 @@ export interface PopustRezervacijeDto {
 }
 
 export interface RezervacijaKreiranaDto {
-  ukupnaCena: number;
-  valutaOznaka: string;
-  nazivPromocije: string | null;
-  procenatPopusta: number;
+  kodRezervacije: string;
+  status: string;
 }
 
 /** Podaci koje backend vraća za jednu rezervaciju pronađenu po email adresi. */
@@ -48,6 +46,8 @@ export interface MojaKartaDto {
   email: string;
   brojPutnika: number;
   ukupnaCena: number | null;
+  cenaZaPrikaz: number;
+  valutaZaPrikaz: string;
   valutaOznaka: string | null;
   nazivPromocije: string | null;
   polazakId: number;
@@ -57,5 +57,17 @@ export interface MojaKartaDto {
   mesta: string;
 }
 
-/** Podaci prikazani nakon što backend potvrdi obračun rezervacije. */
-export type RezervacijaPotvrdaDto = CreateRezervacijaDto & RezervacijaKreiranaDto;
+export type RezervacijaReadDto = Pick<MojaKartaDto, 'kodRezervacije' | 'status'> &
+  Partial<Omit<MojaKartaDto, 'kodRezervacije' | 'status'>>;
+
+/** Podaci prikazani nakon slanja zahteva i kasnije provere po kodu. */
+export interface RezervacijaPotvrdaDto extends CreateRezervacijaDto, RezervacijaKreiranaDto {
+  id?: number;
+  datumKreiranja?: string;
+  brojPutnika?: number;
+  ukupnaCena?: number | null;
+  valutaOznaka?: string | null;
+  nazivPromocije?: string | null;
+  procenatPopusta?: number;
+  mesta?: string;
+}

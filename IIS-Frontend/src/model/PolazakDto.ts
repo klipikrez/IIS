@@ -11,4 +11,4 @@ export interface PolazakDto {
   cena?: number | null;
 }
 export interface CreatePolazakDto { status: Status; vremePolaska: string; vremeDolaska: string; linijaId: number }
-export type UpdatePolazakDto = CreatePolazakDto;
+export interface UpdatePolazakDto extends CreatePolazakDto { id: number }
